@@ -1,7 +1,22 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import "leaflet/dist/leaflet.css";
 </script>
-
 <template>
-  <HelloWorld />
+    <main>
+        <RegionalMap />
+    </main>
 </template>
+<style>
+html,
+body,
+#app {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+main {
+    width: 100%;
+    height: 100%;
+}
+</style>

@@ -1,0 +1,47 @@
+/* ---------- Icon (shared by the map and the dialog) ---------- */
+.settlement-icon { display: block; width: 100%; height: 100%; overflow: visible; }
+.settlement-icon .s-body { fill: #f3e7c8; stroke: #3a2a1a; stroke-width: 1.4; stroke-linejoin: round; }
+.settlement-icon .s-detail { fill: #3a2a1a; stroke: none; }
+.settlement-icon .s-ground { fill: none; stroke: #3a2a1a; stroke-width: 1.4; stroke-linecap: round; }
+
+/* Cities read as gold, towns as cream, villages as pale. */
+.settlement-marker--city .s-body { fill: #f2cf78; }
+.settlement-marker--village .s-body { fill: #ece3cc; }
+
+/* ---------- Marker ---------- */
+.settlement-marker { background: none; border: none; }
+.settlement-marker:focus { outline: none; }
+
+.settlement-marker-icon {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transform-origin: 50% 85%;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.6));
+}
+
+.settlement-marker:hover .settlement-marker-icon,
+.settlement-marker:focus-visible .settlement-marker-icon {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 4px rgba(255, 214, 102, 0.95)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.6));
+}
+.settlement-marker:hover .s-body,
+.settlement-marker:focus-visible .s-body { fill: #fff6d9; }
+
+/* Hide smaller settlements when zoomed out (toggled from settlement-layer.ts). */
+.leaflet-container.hide-towns .settlement-marker--town,
+.leaflet-container.hide-villages .settlement-marker--village { display: none; }
+
+/* ---------- Hover label ---------- */
+.leaflet-tooltip.settlement-label {
+  padding: 3px 9px;
+  background: #2c2118;
+  color: #f6ecd4;
+  border: 1px solid #6f5a3a;
+  border-radius: 4px;
+  font: 600 13px/1.3 Georgia, serif;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.leaflet-tooltip.settlement-label::before { display: none; }

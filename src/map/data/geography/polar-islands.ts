@@ -1,6 +1,12 @@
-import type { GeographicArea } from "../../types/geographic-feature.ts";
-import { mulberry32 } from "./terrain-utils.ts";
-import { distToEdges, ellipse, inside, ISLAND, type Point } from "./island-geometry.ts";
+import type { GeographicArea } from "@map/types/geographic-feature.ts";
+import { mulberry32 } from "@map/data/geography/terrain-utils.ts";
+import {
+  distToEdges,
+  ellipse,
+  inside,
+  ISLAND,
+  type Point,
+} from "@map/data/geography/island-geometry.ts";
 
 // Map units. The island's northern tip is at about y = -780; floes and isles sit above it.
 const ISLES: { name: string; c: Point; r: number }[] = [

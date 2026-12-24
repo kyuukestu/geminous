@@ -1,6 +1,6 @@
-import type { GeographicArea } from "../../types/geographic-feature.ts";
-import { ribbon, smoothPath } from "./valleys.ts";
-import { ellipse, type Point, toIslandPoint } from "./island-geometry.ts";
+import type { GeographicArea } from "@map/types/geographic-feature.ts";
+import { ribbon, smoothPath } from "@map/data/geography/valleys.ts";
+import { ellipse, type Point, toIslandPoint } from "@map/data/geography/island-geometry.ts";
 
 const C = toIslandPoint([358, 362]); // widest point of the island range
 

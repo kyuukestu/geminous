@@ -1,5 +1,11 @@
 {
   "files": [],
+  "compilerOptions": {
+     "paths": {
+       "@/*": ["./src/*"],
+       "@map/*": ["./src/map/*"]
+     }
+   },
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }

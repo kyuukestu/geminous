@@ -26,6 +26,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@map": fileURLToPath(new URL("./src/map", import.meta.url)),
     },
   },
 });

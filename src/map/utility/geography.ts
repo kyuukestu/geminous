@@ -1,4 +1,4 @@
-import { PAN_HEIGHT, PAN_WIDTH } from "./map-extent.ts";
+import { PAN_HEIGHT, PAN_WIDTH } from "@/map/utility/map-extent.ts";
 
 // The pannable area, sea included, is defined as this many km².
 export const VISIBLE_AREA_KM2 = 15_000_000;

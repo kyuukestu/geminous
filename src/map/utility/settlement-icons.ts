@@ -1,4 +1,4 @@
-import type { SettlementType } from "../types/settlement.ts";
+import type { SettlementType } from "@/map/types/settlement.ts";
 
 const SHAPES: Record<SettlementType, string> = {
   // Walled city with a central keep and a gate.

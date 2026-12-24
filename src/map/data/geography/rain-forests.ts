@@ -1,5 +1,5 @@
-import type { GeographicArea } from "../../types/geographic-feature.ts";
-import { buildFlankBand } from "./flank-bands.ts";
+import type { GeographicArea } from "@map/types/geographic-feature.ts";
+import { buildFlankBand } from "@map/data/geography/flank-bands.ts";
 
 export const rainforests: GeographicArea[] = [
   {

@@ -1,4 +1,4 @@
-import type { SettlementEvent, SettlementLocation } from "../types/settlement.ts";
+import type { SettlementEvent, SettlementLocation } from "@/map/types/settlement.ts";
 
 export const loc = (name: string, description?: string): SettlementLocation => ({
   id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),

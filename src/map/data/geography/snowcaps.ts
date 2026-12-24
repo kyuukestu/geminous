@@ -1,6 +1,6 @@
-import type { GeographicArea } from "../../types/geographic-feature.ts";
-import { densify, edgeEnvelope, spine } from "./mountains.ts";
-import { mulberry32 } from "./terrain-utils.ts";
+import type { GeographicArea } from "@map/types/geographic-feature.ts";
+import { densify, edgeEnvelope, spine } from "@map/data/geography/mountains.ts";
+import { mulberry32 } from "@map/data/geography/terrain-utils.ts";
 
 type Point = [number, number];
 

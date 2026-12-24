@@ -1,5 +1,5 @@
-import { densify, spine } from "./mountains.ts";
-import type { Point } from "./flank-bands.ts";
+import { densify, spine } from "@map/data/geography/mountains.ts";
+import type { Point } from "@map/data/geography/flank-bands.ts";
 export type { Point };
 
 export function mulberry32(seed: number) {

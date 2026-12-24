@@ -1,6 +1,6 @@
-import type { GeographicLine } from "../../types/geographic-feature.ts";
-import { buildRiver } from "./hydrology.ts";
-import { keepInside, type Point, toIslandPoint } from "./island-geometry.ts";
+import type { GeographicLine } from "@map/types/geographic-feature.ts";
+import { buildRiver } from "@map/data/geography/hydrology.ts";
+import { keepInside, type Point, toIslandPoint } from "@map/data/geography/island-geometry.ts";
 
 // Waypoints are in reference-image pixels, like the rest of the island features.
 const MEANDER = 18; // lower than the continent's rivers, because the island is narrower

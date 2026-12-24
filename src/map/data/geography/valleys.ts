@@ -1,8 +1,8 @@
-import type { GeographicArea } from "../../types/geographic-feature.ts";
-import { densify, edgeEnvelope, spine, type SpinePoint } from "./mountains.ts";
-import { chaikin } from "./flank-bands.ts";
-import { mulberry32 } from "./terrain-utils.ts";
-import { islandSpine, type Point } from "./island-geometry.ts";
+import type { GeographicArea } from "@map/types/geographic-feature.ts";
+import { densify, edgeEnvelope, spine, type SpinePoint } from "@map/data/geography/mountains.ts";
+import { chaikin } from "@map/data/geography/flank-bands.ts";
+import { mulberry32 } from "@map/data/geography/terrain-utils.ts";
+import { islandSpine, type Point } from "@map/data/geography/island-geometry.ts";
 
 const cr = (p0: number, p1: number, p2: number, p3: number, t: number) =>
   0.5 *

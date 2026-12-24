@@ -1,4 +1,4 @@
-import type { BiomeId } from "./biomes.ts";
+import type { BiomeId } from "@/map/types/biomes.ts";
 
 export type SettlementType = "city" | "town" | "village";
 

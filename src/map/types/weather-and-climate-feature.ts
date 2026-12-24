@@ -1,4 +1,4 @@
-import type { Coordinate } from "./landmass.ts";
+import type { Coordinate } from "@/map/types/landmass.ts";
 
 type WeatherFeatureType =
   | "thunderlands"

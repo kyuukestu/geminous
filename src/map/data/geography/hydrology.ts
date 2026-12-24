@@ -1,6 +1,6 @@
-import type { GeographicArea, GeographicLine } from "../../types/geographic-feature.ts";
-import { densify } from "./mountains.ts";
-import { blob, fromSpine, mulberry32, type Point } from "./terrain-utils.ts";
+import type { GeographicArea, GeographicLine } from "@map/types/geographic-feature.ts";
+import { densify } from "@map/data/geography/mountains.ts";
+import { blob, fromSpine, mulberry32, type Point } from "@map/data/geography/terrain-utils.ts";
 
 // ---------- Lakes and the wetlands around them ----------
 interface LakeSpec {

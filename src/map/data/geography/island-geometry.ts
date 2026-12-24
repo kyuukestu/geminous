@@ -1,7 +1,7 @@
-import { northernIsland, SCALE, toIslandPoint } from "../landmasses/northern-island.ts";
-import { chaikin, type Point } from "./flank-bands.ts";
-import { mulberry32 } from "./terrain-utils.ts";
-import type { SpinePoint } from "./mountains.ts";
+import { northernIsland, SCALE, toIslandPoint } from "@map/data/landmasses/northern-island.ts";
+import { chaikin, type Point } from "@map/data/geography/flank-bands.ts";
+import { mulberry32 } from "@map/data/geography/terrain-utils.ts";
+import type { SpinePoint } from "@map/data/geography/mountains.ts";
 
 export type { Point };
 export { SCALE, toIslandPoint };

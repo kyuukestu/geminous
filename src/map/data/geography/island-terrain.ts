@@ -1,6 +1,6 @@
-import type { GeographicArea } from "../../types/geographic-feature.ts";
-import { buildRange } from "./mountains.ts";
-import { ribbon } from "./valleys.ts";
+import type { GeographicArea } from "@map/types/geographic-feature.ts";
+import { buildRange } from "@map/data/geography/mountains.ts";
+import { ribbon } from "@map/data/geography/valleys.ts";
 import {
   coastBand,
   ellipse,

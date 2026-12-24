@@ -1,4 +1,4 @@
-import type { GeographicArea } from "../../types/geographic-feature.ts";
+import type { GeographicArea } from "@map/types/geographic-feature.ts";
 
 type Point = [number, number];
 export type SpinePoint = [x: number, y: number, halfWidth: number];

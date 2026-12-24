@@ -1,4 +1,4 @@
-import { densify, edgeEnvelope, spine } from "./mountains.ts";
+import { densify, edgeEnvelope, spine } from "@map/data/geography/mountains.ts";
 
 export type Point = [number, number];
 

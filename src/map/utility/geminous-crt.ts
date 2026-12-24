@@ -1,5 +1,5 @@
 import L from "leaflet";
-import { KM_PER_MAP_UNIT } from "./geography.ts";
+import { KM_PER_MAP_UNIT } from "@/map/utility/geography.ts";
 
 // A Simple CRS whose distances come out in metres.
 export const GeminosCRS = L.Util.extend({}, L.CRS.Simple, {

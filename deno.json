@@ -1,5 +1,9 @@
 {
   "nodeModulesDir": "auto",
+  "imports": {
+     "@/": "./src/",
+     "@map/": "./src/map/"
+   },
   "tasks": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",

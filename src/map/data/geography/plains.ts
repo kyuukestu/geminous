@@ -1,7 +1,7 @@
-import type { GeographicArea } from "../../types/geographic-feature.ts";
-import { chaikin, type Point } from "./flank-bands.ts";
-import { DESERT_EAST_BORDER } from "./deserts.ts";
-import { spineAt, spineSlice } from "./terrain-utils.ts";
+import type { GeographicArea } from "@map/types/geographic-feature.ts";
+import { chaikin, type Point } from "@map/data/geography/flank-bands.ts";
+import { DESERT_EAST_BORDER } from "@map/data/geography/deserts.ts";
+import { spineAt, spineSlice } from "@map/data/geography/terrain-utils.ts";
 
 const FAR = 7900;
 const WEST_X = -250; // where the plains begin along the range

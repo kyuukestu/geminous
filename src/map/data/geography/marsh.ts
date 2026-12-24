@@ -1,7 +1,13 @@
-import type { GeographicArea } from "../../types/geographic-feature.ts";
-import { mulberry32 } from "./terrain-utils.ts";
-import { ellipse, organic, type Point, SCALE, toIslandPoint } from "./island-geometry.ts";
-import { ribbon, smoothPath } from "./valleys.ts";
+import type { GeographicArea } from "@map/types/geographic-feature.ts";
+import { mulberry32 } from "@map/data/geography/terrain-utils.ts";
+import {
+  ellipse,
+  organic,
+  type Point,
+  SCALE,
+  toIslandPoint,
+} from "@map/data/geography/island-geometry.ts";
+import { ribbon, smoothPath } from "@map/data/geography/valleys.ts";
 
 // The city's position, in map units. Used by settlements.ts too.
 export const HOLLOWMERE: Point = [1322, -162];

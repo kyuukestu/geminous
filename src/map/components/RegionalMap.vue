@@ -21,7 +21,7 @@ import { deserts } from "../data/geography/deserts";
 import { plains, blends } from "../data/geography/plains";
 import { lakes, rivers, wetlands } from "../data/geography/hydrology";
 import { GeminosCRS } from "../utility/geminous-crt";
-import { addMeasureTool } from "../utility/measure-tools";
+import { addMeasureTool } from "../utility/measure-tools/measure-tools";
 import { snowcaps, icecaps } from "../data/geography/snowcaps";
 import {
     islandForests,
@@ -43,8 +43,8 @@ import { marshAreas } from "../data/geography/marsh";
 
 import { settlements } from "../data/settlements";
 import { type Settlement } from "../types/settlement";
-import { addSettlementLayer } from "../utility/settlement-layer";
-import { addCoordinateTool } from "../utility/coordinate-tool";
+import { addSettlementLayer } from "../utility/settlement-layer/settlement-layer";
+import { addCoordinateTool } from "../utility/coordinate-tool/coordinate-tool";
 
 const selectedSettlement = ref<Settlement | null>(null);
 

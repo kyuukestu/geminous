@@ -1,5 +1,5 @@
 import type { LatLngTuple } from "leaflet";
-import type { Coordinate } from "../types/landmass.ts";
+import type { Coordinate } from "@/map/types/landmass.ts";
 
 export function toLeafletCoordinate(
   [x, y]: Coordinate,

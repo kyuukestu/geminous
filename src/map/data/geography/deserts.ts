@@ -1,8 +1,8 @@
-import type { GeographicArea } from "../../types/geographic-feature.ts";
-import { buildFlankOuterEdge, type Point } from "./flank-bands.ts";
-import { DRYLAND_OPTIONS } from "./drylands.ts";
-import { densify, spine } from "./mountains.ts";
-
+import type { GeographicArea } from "@/map/types/geographic-feature.ts";
+import { buildFlankOuterEdge, type Point } from "@/map/data/geography/flank-bands.ts";
+import { DRYLAND_OPTIONS } from "@/map/data/geography/drylands.ts";
+// import { densify, spine } from "./mountains.ts";
+import { densify, spine } from "@/map/data/geography/mountains.ts";
 const FAR = 7900;
 
 export const DESERT_EAST_BORDER: Point[] = [

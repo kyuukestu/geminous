@@ -1,5 +1,12 @@
 export type Rarity = "common" | "uncommon" | "rare";
-export type EncounterMethod = "grass" | "water" | "fishing" | "cave" | "rock-smash" | "headbutt";
+export type EncounterMethod =
+  | "grass"
+  | "water"
+  | "fishing"
+  | "cave"
+  | "rock-smash"
+  | "headbutt"
+  | "fossil";
 
 export interface Encounter {
   pokemon: string; // a species id or name; swap for your own id type later

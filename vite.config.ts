@@ -27,6 +27,7 @@ export default defineConfig({
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
       "@map": fileURLToPath(new URL("./src/map", import.meta.url)),
+      "@data": fileURLToPath(new URL("./src/data", import.meta.url)),
     },
   },
 });

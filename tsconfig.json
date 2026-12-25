@@ -3,7 +3,8 @@
   "compilerOptions": {
      "paths": {
        "@/*": ["./src/*"],
-       "@map/*": ["./src/map/*"]
+       "@map/*": ["./src/map/*"],
+       "@data/*": ["./src/data/*"]
      }
    },
   "references": [

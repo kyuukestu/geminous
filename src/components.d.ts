@@ -13,7 +13,8 @@ declare module 'vue' {
   export interface GlobalComponents {
     HelloWorld: typeof import('./components/HelloWorld.vue')['default']
     RegionalMap: typeof import('./map/components/RegionalMap.vue')['default']
-    SettlementDialog: typeof import('./map/components/SettlementDialog.vue')['default']
+    RouteDialog: typeof import('./map/components/Dialogs/RouteDialog.vue')['default']
+    SettlementDialog: typeof import('./map/components/Dialogs/SettlementDialog.vue')['default']
     SettlementDialogue: typeof import('./map/components/SettlementDialogue.vue')['default']
   }
 }

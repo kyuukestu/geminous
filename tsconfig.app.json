@@ -6,7 +6,9 @@
     "allowArbitraryExtensions": true,
 
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@map/*": ["./src/map/*"],
+      "@data/*": ["./src/data/*"]
     },
 
     /* Linting */

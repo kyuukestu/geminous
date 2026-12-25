@@ -43,8 +43,16 @@ import { marshAreas } from "../data/geography/marsh";
 
 import { settlements } from "../data/settlements";
 import { type Settlement } from "../types/settlement";
-import { addSettlementLayer } from "../utility/settlement-layer/settlement-layer";
-import { addCoordinateTool } from "../utility/coordinate-tool/coordinate-tool";
+import { addSettlementLayer } from "@/map/utility/settlement-layer/settlement-layer";
+import { addCoordinateTool } from "@/map/utility/coordinate-tool/coordinate-tool";
+
+// import type { Route } from "@/map/types/routes";
+import type { Route } from "@map/types/routes.ts";
+
+import { routes } from "@/map/data/routes";
+import { addRouteLayer } from "@/map/utility/route-layer";
+
+const selectedRoute = ref<Route | null>(null);
 
 const selectedSettlement = ref<Settlement | null>(null);
 
@@ -395,6 +403,10 @@ onMounted(() => {
     // replace `addAreas(lakes)` with:
     addAreas([...lakes, ...islandLakes, ...cityAreas]);
 
+    addRouteLayer(instance, routes, (r) => {
+        selectedRoute.value = r;
+    });
+
     addSettlementLayer(instance, settlements, (s) => {
         console.log("settlement selected", s.name);
         selectedSettlement.value = s;
@@ -435,6 +447,7 @@ onUnmounted(() => {
             :settlement="selectedSettlement"
             @close="selectedSettlement = null"
         />
+        <RouteDialog :route="selectedRoute" @close="selectedRoute = null" />
     </div>
 </template>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
-import type { Settlement } from "../types/settlement";
-import { settlementIconSvg } from "../utility/settlement-icons";
+import type { Settlement } from "@map/types/settlement.ts";
+import { settlementIconSvg } from "@map/utility/settlement-icons";
 
 const props = defineProps<{ settlement: Settlement | null }>();
 const emit = defineEmits<{ close: [] }>();

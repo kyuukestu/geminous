@@ -2,7 +2,8 @@
   "nodeModulesDir": "auto",
   "imports": {
      "@/": "./src/",
-     "@map/": "./src/map/"
+     "@map/": "./src/map/",
+     "@data/": "./src/data/"
    },
   "tasks": {
     "dev": "vite",

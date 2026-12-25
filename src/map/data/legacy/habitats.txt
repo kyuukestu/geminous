@@ -1,0 +1,2106 @@
+
+[header]Habitat List[/header]
+
+[Spoiler="List"]
+
+[Header]Forest Biomes[/header]
+
+[Spoiler="Poke-Inhabitants"]
+
+    Caterpie
+    Metapod
+    Butterfree
+    Weedle
+    Kakuna
+    Beedrill
+    Pidgey
+    Pidgeotto
+    Pidgeot
+    Pikachu
+    Raichu
+    Paras
+    Parasect
+    Venonat — At Night
+    Venomoth
+    Diglett
+    Dugtrio
+    Bellsprout
+    Weepinbell
+    Ponyta (Galarian)
+    Rapidash (Galarian)
+    Exeggcute
+    Exeggutor
+    Exeggutor (Alolan) — Southern Only
+    Tangela
+    Tangrowth
+    Pinsir
+    Leafeon
+    Munchlax
+    Snorlax
+    Bayleaf
+    Meganium
+    Hoothoot
+    Noctowl
+    Ledyba
+    Ledian
+    Spinarak
+    Ariados
+    Pichu
+    Togepi
+    Togetic
+    Natu
+    Xatu
+    Bonsly
+    Sudowoodo
+    Aipom
+    Yanma
+    Yanmega
+    Murkrow
+    Honchkrow
+    Pineco
+    Foretress
+    Heracross
+    Teddiursa
+    Ursaring
+    Houndour
+    Houndoom
+    Stantler
+    Treecko
+    Grovyle
+    Poochyena
+    Mightyena
+    Wurmple
+    Silcoon
+    Cascoon
+    Beautifly
+    Dustox
+    Seedot
+    Nuzleaf
+    Taillow
+    Swellow
+    Shroomish
+    Breloom
+    Slakoth
+    Vigoroth
+    Slaking
+    Nincada
+    Ninjask
+    Shedinja
+    Skitty
+    Delcatty
+    Volbeat — At Night
+    Illumise — At Night
+    Swablu
+    Altaria
+    Kecleon
+    Duskul
+    Dusclops
+    Dusknoir
+    Tropius
+    Turtwig
+    Grotle
+    Starly
+    Staravia
+    Burmy (Grass Cloak)
+    Wormadam (Grass Cloak)
+    Mothim — At Night
+    Combee
+    Vespiquen
+    Cherubi
+    Cherrim
+    Pachirisu
+    Ambipom
+    Buneary
+    Lopunny
+    Glameow
+    Purugly
+    Stunky
+    Skuntank
+    Chatot
+    Carnivine
+    Snivy
+    Servine
+    Purrloin
+    Liepard
+    Pansage
+    Simisage
+    Throh
+    Sewaddle
+    Swadloon
+    Leavanny
+    Venipede
+    Whirlipede
+    Scolipede
+    Cottonee
+    Whimsicott
+    Petilil
+    Lilligant
+    Zorua
+    Zoroark
+    Minccino
+    Cinccino
+    Vanillish
+    Vanilluxe
+    Emolga
+    Karrablast
+    Escavalier
+    Foongus
+    Amoonguss
+    Joltik
+    Galvantula
+    Axew
+    Fraxure
+    Pawniard
+    Bisharp
+    Chespin
+    Quilladin
+    Fennekin
+    Braixen
+    Delphox
+    Bunnelby
+    Diggersby
+    Fletchling
+    Fletchinder
+    Talonflame
+    Scatterbug
+    Spewpa
+    Vivillon
+    Flabebe
+    Floette
+    Florges
+    Pancham
+    Pangoro
+    Hawlucha
+    Trevenant
+    Rowlet
+    Dartrix
+    Pikipek
+    Trumbeak
+    Toucannon
+    Grubbin
+    Charjabug
+    Cutiefly
+    Ribombee
+    Fomantis
+    Lurantis
+    Morelull
+    Shiinotic
+    Stufful
+    Bewear
+    Bounsweet
+    Steenee
+    Tsareena
+    Oranguru
+    Passimian
+    Togedemaru
+    Grookey
+    Thwackey
+    Rillaboom
+    Skwovet
+    Greedent
+    Rookidee
+    Corvisquire
+    Corviknight
+    Dottler
+    Orbeetle
+    Nickit
+    Thievul
+    Applin
+    Appletun
+    Sizzlipede
+    Centiskorch
+    Falinks
+    Morpeko
+
+[/Spoiler]
+
+
+[header]Deathly Hallows (Decaying Forest)[header]
+
+[SPOILER="Poke-Inhabitants"]
+
+    Spearow
+    Misdreavus
+    Mismagius
+    Murkrow
+    Honchkrow
+    Houndour
+    Houndoom
+    Shedinja
+    Shuppet
+    Banette
+    Duskull
+    Dusclops
+    Dusknoir
+    Drifloon
+    Drifblim
+    Spiritomb
+    Woobat
+    Swoobat
+    Litwick
+    Lampent
+    Chandelure
+    Honedge
+    Doublade
+    Phantump
+    Trevenant
+    Pumpkaboo
+    Gourgeist
+    Dartrix
+    Decidueye
+    Oricorio (Sensu Style)
+    Mimikyu
+    Hattrem
+    Hatterene
+    Dreepy
+    Drakloak
+    Dragapult
+
+[/SPOILER]
+
+
+[header]Jungles[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+The Jungle differentiates itself from the forest as it refers specifically to forests in climates that are hot, humid, and temperate.
+
+    Caterpie
+    Metapod
+    Butterfree
+    Weedle
+    Kakuna
+    Beedrill
+    Pidgey
+    Pidgeotto
+    Pidgeot
+    Paras
+    Parasect
+    Venonat — At Night
+    Venomoth
+    Bellsprout
+    Weepinbell
+    Victreebel
+    Exeggcute
+    Exeggutor
+    Exeggutor (Alolan) — Southern Only
+    Pinsir
+    Ledyba
+    Ledian
+    Ledyba
+    Ledian
+    Pineco
+    Foretress
+    Heracross
+    Treecko
+    Grovyle
+    Sceptile
+    Seedot
+    Nuzleaf
+    Shiftry
+    Vigoroth
+    Slaking
+    Tropius
+    Grotle
+    Torterra
+    Starly
+    Staravia
+    Kricketot
+    Kricketune
+        Burmy (Grass Cloak)
+        Wormadam (Grass Cloak)
+        Cherubi
+        Cherrim
+        Pachirisu
+        Buneary
+        Lopunny
+        Skuntank
+        Chatot
+        Snivy
+        Servine
+        Serperior
+        Pansage
+        Simisage
+        Sewaddle
+        Swadloon
+        Leavanny
+        Venipede
+        Whirlipede
+        Scolipede
+        Petilil
+        Lilligant
+        Minccino
+        Cinccino
+        Emolga
+        Joltik
+        Galvantula
+        Scatterbug
+        Spewpa
+        Vivillon
+        Oranguru
+        Applin
+        Flapple
+
+[/SPOILER]
+
+
+[header]Grasslands[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+           Bulbasaur
+           Ivysaur
+           Venasaur
+           Rattata
+           Raticate
+           Spearow
+           Fearow
+           Ekans
+           Arbok
+          Nidoran F
+          Nidorina
+          Nidoqueen
+          Nidoran M
+          Nidorino
+          Nidoking
+          Vulpix
+          Ninetales
+          Igglybuff
+          Jigglypuff
+          Wigglytuff
+          Oddish — At Night
+          Gloom
+          Vileplume
+          Growlithe
+          Arcanine
+          Bellsprout
+          Ponyta
+          Rapidash
+          Farfetch’d
+          Farfetch’d (Galarian)
+          Doduo
+          Dodrio
+          Drowzee
+          Hypno
+          Lickitung
+          Lickilicky
+          Tangela
+          Tangrowth
+          Kangaskhan
+          Scyther
+          Scizor
+          Elekid
+          Electabuzz
+          Electavire
+          Tauros
+          Eevee
+          Leafeon
+          Chikorita
+          Bayleaf
+          Meganium
+          Cyndaquil
+          Quilava
+          Typhlosion
+          Sentret
+          Furret
+          Mareep
+          Flaaffy
+          Ampharos
+          Bellossom
+          Hoppip
+          Skiploom
+          Jumpluff
+          Sunkern
+          Sunflora
+          Girafarig
+          Miltank
+          Torchic
+          Combusken
+          Blaziken
+          Mudkip
+          Marshtop
+          Swampert
+          Zigzagoon
+          Zigzagoon (Galarian)
+          Linoone
+          Linoone (Galarian)
+          Obstagoon
+          Electrike
+          Manectric
+          Plusle
+          Minun
+          Budew
+          Roselia
+          Roserade
+          Gulpin
+          Swalot
+          Seviper
+          Zangoose
+          Castform
+          Chingling — At Night
+          Chimecho — At Night
+          Turtwig
+          Grotle
+          Kricketot
+          Kricketune
+          Shinx
+          Luxio
+          Luxray
+          Burmy (Grass Cloak)
+      Wormadam (Grass Cloak)
+      Mothim — At Night
+      Stunky
+      Riolu
+      Lucario
+      Snivy
+      Servine
+      Tepig
+      Pignite
+      Emboar
+        Lillipup
+        Herdier
+        Stoutland
+        Purrloin
+        Liepard
+        Munna
+        Musharna
+        Pidove
+        Tranquill
+        Unfezant
+        Blitzle
+        Zebstrika
+        Audino
+        Cottonee
+        Whimsicott
+        Petilil
+        Lilligant
+        Solosis
+        Duosion
+        Reuniclus
+        Deerling
+        Sawsbuck
+        Vanillish
+        Vanilluxe
+        Axew
+        Fraxure
+        Haxorus
+        Pawniard
+        Bisharp
+        Bouffalant
+        Chespin
+        Quilladin
+        Chesnaught
+        Fennekin
+        Braixen
+        Bunnelby
+        Diggersby
+        Fletchling
+        Fletchinder
+        Scatterbug
+        Spewpa
+        Vivillon
+        Litleo
+        Pyroar
+        Flabebe
+        Floette
+        Florges
+        Furfrou
+        Espurr
+        Meowstic
+        Spritzee
+        Aromatisee
+        Dedenne
+        Litten
+        Torracat
+        Incinroar
+        Yungoos
+        Gumshoos
+        Oricorio (Pa’u Style)
+        Cutiefly
+        Ribombee
+        Fomantis
+        Lurantis
+        Bounsweet
+        Steenee
+        Comfey
+        Komala
+        Scorbunny
+        Raboot
+        Skwovet
+        Greedent
+        Blipbug
+        Dottler
+        Orbeetle
+        Nickit
+        Thievul
+        Glossifleur
+        Eldegoss
+        Sirfetch’d
+        Morpeko
+
+[/SPOILER]
+
+
+[header]Sub-Alpine Forest[/header]
+
+[SPOILER="Poke-Inhabitant"]The subalpine forest is the transference zone between dense forests and tundra.
+
+         Pidgey
+         Pidgeotto
+         Sandshrew (Alolan)
+         Vuplix (Alolan)
+         Hoothoot
+         Noctowl
+         Gligar
+         Gliscor
+         Sneasel
+        Swinub
+        Piloswine
+        Mamoswine
+        Aipom
+        Ambipom
+        Snover
+        Abomasnow
+        Herdier
+        Stoutland
+        Vanillish
+        Vanilluxe
+        Deerling
+        Sawsbuck
+        Scatterbug
+        Spewpa
+        Vivillon
+        Rowlet — At Night
+        Dartrix — At Night
+        Snom
+        Frosmoth
+
+[/SPOILER]
+
+
+
+
+[header]Steppes[/header]
+
+[SPOILER="Poke-Inhabitants"]The steppes distinguish itself from the grassland as they are generally colder and drier and are generally a buffer-zone between Grasslands and Mountains
+
+         Bulbasaur
+         Ivysaur
+         Venasaur
+         Rattata
+         Raticate
+         Diglett (Alolan)
+         Growlithe
+         Arcanine
+         Ponyta
+        Rapidash
+        Doduo
+        Dodrio
+        Lickitung
+        Lickilicky
+        Rhyhorn
+        Rhydon
+        Kangaskhan
+        Tauros
+        Sentret
+        Furret
+        Bonsly
+        Girafarig
+        Teddiursa
+        Ursaring
+        Phanpy
+        Donphan
+        Stantler
+        Zigzagoon
+        Zigzagoon (Galarian)
+        Linoone
+        Linoone (Galarian)
+        Obstagoon
+        Chimchar
+        Staravia
+        Shinx
+        Luxio
+        Tepig
+        Pignite
+        Lillipup
+        Herdier
+        Stoutland
+        Blitzle
+        Zebstrika
+        Cottonee
+        Whimsicott
+        Deerling
+        Sawsbuck
+        Bouffalant
+        Scatterbug
+        Spewpa
+        Vivillon
+        Pancham
+        Pangoro
+        Rowlet — At Night
+        Dartrix — At Night
+        Yungoos
+        Gumshoos
+        Rockruff
+        Lycanroc
+        Stufful
+        Bewear
+        Wooloo
+        Dubwool
+        Yamper
+        Boltund
+        Stonjourner
+
+[/SPOILER]
+
+
+[header]Savannas[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+The Savanna distinguishes itself as a buffer-zone, usually between a grassland and a forest or desert.
+
+         Bulbasaur
+         Ivysaur
+         Venasaur
+         Rattata
+         Raticate
+         Spearow
+         Fearow
+         Ekans
+         Arbok
+        Nidoran F
+        Nidorina
+        Nidoqueen
+        Nidoran M
+        Nidorino
+        Nidoking
+        Vulpix
+        Ninetales
+        Growlithe
+        Arcanine
+        Ponyta
+        Rapidash
+        Doduo
+        Dodrio
+        Drowzee
+        Kangaskhan
+        Tauros
+        Sentret
+        Furret
+        Girafarig
+        Mudkip
+        Marshtop
+        Swampert
+        Taillow
+        Swellow
+        Electrike
+        Manectric
+        Plusle
+        Minun
+        Gulpin
+        Swalot
+        Seviper
+        Zangoose
+        Shinx
+        Luxio
+        Luxray
+        Riolu
+        Tepig
+        Pignite
+        Patrat
+        Watchog
+        Purrloin
+        Liepard
+        Blitzle
+        Zebstrika
+        Scatterbug
+        Spewpa
+        Vivillon
+        Litleo
+        Pyroar
+        Yungoos
+        Gumshoos
+        Rockruff
+        Lycanroc
+        Scorbunny
+        Raboot
+        Cinderace
+        Yamper
+        Boltund
+
+[/SPOILER]
+
+
+[header]Hills[/header]
+
+[SPOILER="Poke-Inhabitant"]
+
+         Charmander
+         Spearow
+         Fearow
+         Meowth (Galarian)
+         Mankey
+         Growlithe
+         Machop
+         Machoke
+         Geodude
+        Pontya
+        Magnemite
+        Magneton
+        Cubone
+        Rhyhorn
+        Rhydon
+        Aerodactyl
+        Munchlax
+        Gligar
+        Shuckle
+        Delibird
+        Phanpy
+        Donphan
+        Stantler
+        Makuhita
+        Aron
+        Meditite
+        Spoink
+        Spinda
+        Swablu
+        Absol
+        Beldum
+        Chimchar
+        Monferno
+        Staravia
+        Staraptor
+        Bagon
+        Shelgon
+        Skorupi
+        Sawk
+        Mienfoo
+        Rufflet
+        Vullaby
+        Bunnelby
+        Diggersby
+        Skiddo
+        Gogoat
+        Crabrawler
+        Rockruff
+        Lycanroc
+        Mudbray
+        Mudsdale
+        Jangmo-o
+        Hakamo-o
+        Corvisquire
+        Corviknight
+        Cufant
+        Copperajah
+
+[/SPOILER]
+
+
+[header]Thunder Lands[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Geodude (Alolan)
+         Graveler (Alolan)
+         Golem (Alolan)
+         Magnemite
+         Magneton
+         Jolteon
+         Electrike
+         Manectric
+         Shinx
+        Luxio
+        Luxray
+        Blitzle
+        Zebstrika
+        Oricorio (Pom-Pom Style)
+        Togedemaru
+        Toxel
+        Toxtricity
+
+[/SPOILER]
+
+
+[header]Mountains[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Charmander
+         Charmeleon
+         Charizard
+         Cleffa
+         Clefairy
+         Cleffable
+         Mankey
+         Primeape
+         Machop
+        Machoke
+        Machamp
+        Geodude
+        Graveler
+        Golem
+        Rapidash
+        Onix
+        Cubone
+        Marowak
+        Marowak (Alolan)  — Southern Only
+        Rhydon
+        Rhyperior
+        Aerodactyl
+        Snorlax
+        Gligar
+        Gliscor
+        Steelix
+        Shuckle
+        Teddiursa
+        Ursaring
+        Delibird
+        Skarmory
+        Phanpy
+        Donphan
+        Stantler
+    Larvitar
+    Pupitar
+    Tyranitar
+        Makuhita
+        Hariyama
+        Lairon
+        Aggron
+        Meditite
+        Medicham
+        Torkoal
+        Spoink
+        Grumpig
+        Spinda
+        Altaria
+        Absol
+        Metang
+        Metagross
+        Chimchar
+        Monferno
+        Infernape
+        Bagon
+        Shelgon
+        Salamence
+        Skorupi
+        Drapion
+        Sawk
+        Throh
+        Mienfoo
+        Mienshao
+        Rufflet
+        Braviary
+        Vullaby
+        Mandibuzz
+        Durant
+        Heatmor
+        Zweilous
+        Hydreigon
+        Scatterbug
+        Spewpa
+        Vivillon
+        Flabebe
+        Floette
+        Florges
+        Drampa
+        Hakamo-o
+        Kommo-o
+        Perrserker
+        Duraludon
+
+[/SPOILER]
+
+
+[header]Arctic Mountains[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Sandslash (Alolan)
+         Vuplix (Alolan)
+         Ninetales (Alolan)
+         Swinub
+         Piloswine
+         Mamoswine
+         Froslass
+         Buneary
+         Lopunny
+        Glaceon
+        Sneasel
+        Weavile
+        Vanillish
+        Vanilluxe
+        Cubchoo
+        Beartic
+        Scatterbug
+        Spewpa
+        Vivillon
+        Bergmite
+        Avalugg
+        Crabrawler
+        Crabominable
+        Perrserker
+        Snom
+        Frosmoth
+
+[/SPOILER]
+
+
+[header]Valleys[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Charizard
+         Mankey
+         Primeape
+         Rhyhorn
+         Rhydon
+         Rhyperior
+         Skarmory
+         Burmey (Grass Cloak)
+         Wormadam (Grass Cloak)
+        Rufflet
+        Braviary
+        Scatterbug
+        Spewpa
+        Vivillon
+        Morelull
+        Shiinotic
+        Minior
+        Hakamo-o
+        Kommo-o
+
+[/SPOILER]
+
+
+[header]Caves[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Sandshrew
+         Zubat
+         Golbat — At Night
+         Paras
+         Diglett
+         Diglett (Alolan)
+         Dugtrio
+         Dugtrio (Alolan)
+         Meowth (Galarian) — Mines/Quarries
+        Geodude
+        Graveler
+        Golem
+        Magnemite
+        Gastly
+        Haunter
+        Gengar
+        Onix
+        Cubone
+        Crobat
+        Misdreavus
+        Wynaut
+        Wobbuffett
+        Dunsparce
+        Steelix
+        Swinub
+        Piloswine
+        Whismur
+        Loudred
+        Exploud
+        Nosepass
+        Sableye — At Night
+        Mawile
+        Aron
+        Lairon
+        Lunatone
+        Solrock
+        Baltoy
+        Beldum
+        Metang
+        Burmy (Sand Cloak)
+        Wormadam (Sand Cloak)
+        Combee
+        Vespiquen
+        Drifloon
+        Drifblim
+        Bronzor
+        Bronzong
+        Gible
+        Gabite
+        Garchomp
+        Patrat
+        Watchog
+        Roggenrola
+        Boldore
+        Gigalith
+        Woobat
+        Swoobat
+        Drilbu
+        Excadrill
+        Dwebble
+        Crustle
+        Ferroseed
+        Ferrothorn
+        Klang
+        Klinklang
+        Druddigon
+        Durant
+        Heatmor
+        Deino
+        Zweilous
+        Bunnelby
+        Diggersby
+        Scatterbug
+        Spewpa
+        Vivillon
+        Carbink
+        Noibat — At night
+        Noivern — At night
+        Grubbin
+        Charjabug
+        Silicobra
+        Sandaconda
+        Duraludon
+
+[header]Fossil[/header]
+
+Omanyte (Fossil) — Requires Mining kit
+
+Kabuto (Fossil) — Requires Mining kit
+
+Aerodactyl (Fossil) — Requires Mining kit
+
+Lileep (Fossil) — Requires Mining kit
+
+Anorinth (Fossil) — Requires Mining kit
+
+Cranidos (Fossil) — Requires Mining kit
+
+Shieldon (Fossil) — Requires Mining kit
+
+Archen (Fossil) — Requires Mining kit
+
+Tirtouga (Fossil) — Requires Mining kit
+
+Tyrunt (Fossil) — Requires Mining kit
+
+Amaura (Fossil) — Requires Mining kit
+
+[/SPOILER]
+
+
+[header]Ice Caves[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Sandshrew (Alolan)
+         Sandslash (Alolan)
+         Vuplix (Alolan)
+         Zubat
+         Golbat — At Night
+         Smoochum
+         Jynx
+         Glaceon
+         Sneasel
+        Snorunt
+        Glalie
+        Froslass
+        Drifloon
+        Drifblim
+        Weavile
+        Cubchoo
+        Beartic
+        Bergmite
+
+[/SPOILER]
+
+
+[header]Heated Cave[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Charmander
+         Charmeleon
+         Flareon
+         Cyndaquil
+         Slugma
+         Numel
+         Torkoal
+         Heatmor
+         Orocorio (Baile-Style)
+        Salandit
+        Rolycoly
+        Carkol
+        Coalossal
+        Sizzlipede
+        Centiskorch
+
+[/SPOILER]
+
+
+[header]Magnetic Cave[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Geodude (Alolan)
+         Graveler (Alolan)
+         Golem (Alolan)
+         Magnemite
+         Magneton
+         Nosepass
+         Probopass
+         Metang
+         Magnezone
+        Joltik
+        Galvantula
+        Klink
+        Klang
+        Klinklang
+        Tynamo
+        Eelektrik
+        Eelektross
+        Grubbin
+        Charjabug
+        Vikavolt
+
+[/SPOILER]
+
+
+[header]Volcanos[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Charmeleon
+         Charizard
+         Diglett (Alolan)
+         Dugtrio (Alolan)
+         Arcanine
+         Marowak (Alolan) — Southern Only
+         Rhydon
+         Rhyperior
+         Magby
+        Magmar
+        Magmortar
+        Quilava
+        Typhlosion
+        Slugma
+        Magcargo
+        Combusken
+        Blaziken
+        Numel
+        Camerupt
+        Torkoal
+        Castform [Fire]
+        Monferno
+        Infernape
+        Pignite
+        Emboar
+        Pansear
+        Simisear
+        Larvesta
+        Volcaron
+        Delphox
+        Incinroar
+        Oricorio (Baile-Style)
+        Salandit
+        Salazzle
+        Turtonator
+
+[/SPOILER]
+
+
+[header]Rivers[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Psyduck
+         Golduck
+         Poliwhirl
+         Poliwrath
+         Slowpoke
+         Slowpoke (Galarian)
+         Slowbro
+         Slowbro (Galarian)
+         Shellder
+        Krabby
+        Kingler
+        Goldeen
+        Seaking
+        Staryu
+        Magikarp
+        Gyarados
+        Totodile
+        Croconaw
+        Feraligatr
+        Slowking
+        Slowking (Galarian)
+        Marill
+        Azumarill
+        Politoed
+        Wooper
+        Quagsire
+        Remoraid
+        Lotad
+        Lombre
+        Ludicolo
+        Wingull
+        Surskit
+        Masquerain
+        Carvanha
+        Sharpedo
+        Feebas
+        Miloti
+        Buizel
+        Floatzel
+        Finneon
+        Lumineon
+        Oshawott
+        Dewott
+        Samurott
+        Basculin
+        Arrokuda
+        Barraskewda
+    Dratini
+
+[/SPOILER]
+
+
+[header]Lakes[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Squirtle
+         Wartortle
+         Blastoise
+         Psyduck
+         Golduck
+         Poliwag
+         Poliwhirl
+         Poliwrath
+         Slowpoke
+        Slowbro
+        Shellder
+        Krabby
+        Kingler
+        Goldeen
+        Seaking
+        Magikarp
+        Gyarados
+        Vaporeon
+        Totodile
+        Croconaw
+        Slowking
+        Azurill
+        Marill
+        Azumarill
+        Politoed
+        Wooper
+        Quagsire
+        Mudkip
+        Marshtop
+        Swampert
+        Lotad
+        Lombre
+        Ludicolo
+        Surskit
+        Masquerain
+        Barboach
+        Whiscash
+        Corphish
+        Crawdaunt
+        Feebas
+        Milotic
+        Bidoof
+        Bibarel
+        Buizel
+        Floatzel
+        Oshawott
+        Dewott
+        Panpour
+        Simipour
+        Tympole
+        Palpitoad
+        Ducklett
+        Swanna
+        Froakie
+        Frogadier
+        Greninja
+        Clauncher
+        Clawitzer
+        Dewpider
+        Araquanid
+        Sobble
+        Drizzile
+        Inteleon
+        Chewtle
+        Drednaw
+        Cramorant
+        Arrokuda
+        Barraskewda
+    Dratini
+    Dragonair
+
+[/SPOILER]
+
+
+[header]Ponds[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Squirtle
+         Wartortle
+         Psyduck
+         Poliwag
+         Poliwhirl
+         Slowpoke
+         Slowbro
+         Farfetch’d
+         Shellder
+        Krabby
+        Goldeen
+        Seaking
+        Magikarp
+        Totodile
+        Azurill
+        Marill
+        Wooper
+        Mudkip
+        Lotad
+        Lombre
+        Surskit
+        Masquerain
+        Volbeat — At Night
+        Illumise — At Night
+        Budew
+        Barboach
+        Corphish
+        Feebas
+        Bidoof
+        Bibarel
+        Buizel
+        Oshawott
+        Panpour
+        Tympole
+        Palpitoad
+        Ducklett
+        Froakie
+        Clauncher
+        Goomy
+        Sliggoo
+        Popplio
+        Brionne
+        Dewpider
+        Sobble
+        Chewtle
+
+[/SPOILER]
+
+
+[header]Swamps[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Yanma
+         Yanmega
+         Wooper
+         Quagsire
+         Murkrow
+         Honchkrow
+         Gligar
+         Gliscor
+         Mudkip
+        Marshtop
+        Swampert
+        Surskit
+        Masquerain
+        Barboach
+        Whiscash
+        Feebas
+        Skorupi
+        Drapion
+        Carnivine
+        Croagunk
+        Toxicroak
+        Tympole
+        Palpitoad
+        Seismitoad
+        Karrablast
+        Escavalier
+        Shelmet
+        Accelgor
+        Foongus
+        Amoonguss
+        Stunfisk
+        Stunfisk (Galarian)
+        Froakie
+        Frogadier
+        Skrelp
+        Sliggoo
+        Goodra
+        Dewpider
+        Araquanid
+        Morelull
+        Shiinotic
+
+[header]Fossils[/header]
+
+Omanyte (Fossil) — Requires Mining kit
+
+Kabuto (Fossil) — Requires Mining kit
+
+Aerodactyl (Fossil) — Requires Mining kit
+
+Lileep (Fossil) — Requires Mining kit
+
+Anorinth (Fossil) — Requires Mining kit
+
+Cranidos (Fossil) — Requires Mining kit
+
+Shieldon (Fossil) — Requires Mining kit
+
+Archen (Fossil) — Requires Mining kit
+
+Tirtouga (Fossil) — Requires Mining kit
+
+Tyrunt (Fossil) — Requires Mining kit
+
+Amaura (Fossil) — Requires Mining kit
+
+Fossilized Drake — Requires Mining kit
+
+Fossilized Dino — Requires Mining kit
+
+Fossilized Fish — Requires Mining kit
+
+Fossilized Bird — Requires Mining kit
+
+[/Spoiler]
+
+
+[header]Oceans[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Tentacool
+         Tentacruel
+         Shellder
+         Cloyster
+         Horsea
+         Seadra
+         Kingdra
+         Staryu
+         Starmie
+        Magikarp
+        Gyarados
+        Lapras
+        Omanyte
+        Omastar
+        Kabuto
+        Kabutops
+        Chinchou
+    Lanturn
+        Qwilfish
+        Corsola
+        Corsola (Galarian)
+        Remoraid
+        Octillery
+        Mantyke
+        Mantine
+        Wailmer
+        Wailord
+        Anorith
+        Feebas
+        Clamperl
+        Huntail
+        Gorebyss
+        Relicanth
+        Luvdisc
+        Finneon
+        Lumineon
+        Frillish
+        Jellicent
+        Alomomola
+        Scatterbug
+        Spewpa
+        Vivillon
+        Skrelp
+        Dragalgae
+        Clauncher
+        Clawitzer
+        Brionne
+        Primarina
+        Wishiwashi
+        Mareanie
+        Toxapex
+        Bruxish
+        Dhelmise
+        Cursola
+    Dragonite
+
+[Header] Fossils[/Header]
+
+Omanyte (Fossil) — Requires Mining kit + Dive
+
+Kabuto (Fossil) — Requires Mining kit + Dive
+
+Aerodactyl (Fossil) — Requires Mining kit + Dive
+
+Lileep (Fossil) — Requires Mining kit + Dive
+
+Anorinth (Fossil) — Requires Mining kit + Dive
+
+Cranidos (Fossil) — Requires Mining kit + Dive
+
+Shieldon (Fossil) — Requires Mining kit + Dive
+
+Archen (Fossil) — Requires Mining kit + Dive
+
+Tirtouga (Fossil) — Requires Mining kit + Dive
+
+Tyrunt (Fossil) — Requires Mining kit + Dive
+
+Amaura (Fossil) — Requires Mining kit + Dive
+
+[/SPOILER]
+
+
+
+[header]Glacial Water[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Seel
+         Dewgong
+         Lapras
+         Spheal
+         Sealeo
+         Walrein
+         Prinplup
+         Empoleon
+         Wishiwashi
+        Clobbopus
+        Grapploct
+        Eiscue
+
+[/SPOILER]
+
+
+[header]Sea Shore[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Slowpoke (Galarian)
+         Slowbro
+         Slowbro (Galarian)
+         Slowking
+         Slowking (Galarian)
+         Seel
+         Dewgong
+         Krabby
+         Kingler
+        Staryu
+        Starmie
+        Magikarp
+        Kabuto
+        Wingull
+        Pelliper
+        Wailmer
+        Corphish
+        Lileep
+        Cradily
+        Anorith
+        Armaldo
+        Clamperl
+        Piplup — Artic
+        Prinplup — Artic
+        Shellos (Form dependent on east/west)
+        Gastrodon (Form dependent on east/west)
+        Stunfisk
+        Stunfisk (Galarian)
+        Inkay
+        Malamar
+        Binacle
+        Barbaracle
+        Popplio
+        Wimpod
+        Golisopod
+        Sandygast
+        Palossand
+        Pyukumuku
+        Clobbopus
+        Grapploct
+        Pinchurchin
+
+[header]Fossils[/header]
+
+Omanyte (Fossil) — Requires Mining kit
+
+Kabuto (Fossil) — Requires Mining kit
+
+Aerodactyl (Fossil) — Requires Mining kit
+
+Lileep (Fossil) — Requires Mining kit
+
+Anorinth (Fossil) — Requires Mining kit
+
+Cranidos (Fossil) — Requires Mining kit
+
+Shieldon (Fossil) — Requires Mining kit
+
+Archen (Fossil) — Requires Mining kit
+
+Tirtouga (Fossil) — Requires Mining kit
+
+Tyrunt (Fossil) — Requires Mining kit
+
+Amaura (Fossil) — Requires Mining kit
+
+
+[/SPOILER]
+
+
+[header]Desert[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Sandshrew
+         Sandslash
+         Omanyte (Fossil)
+         Kabuto (Fossil)
+         Aerodactyl (Fossil)
+         Lileep (Fossil)
+         Anorinth (Fossil)
+         Trapinch
+         Vibrava
+        Flygon
+        Cacnea
+        Cacturne
+        Baltoy
+        Claydol
+        Hippopotas
+        Hippowdon
+        Skorupi
+        Drapion
+        Sandile
+        Krokorok
+        Krookodile
+        Darumaka
+        Darmanitan
+        Maractus
+        Scraggy
+        Scafty
+        Scatterbug
+        Spewpa
+        Vivillon
+        Helioptile
+        Heliolisk
+        Mudbray
+        Mudsdale
+        Salandit
+        Salazzle
+        Silicobra
+        Sandaconda
+
+[header]Fossils[/header]
+
+Omanyte (Fossil) — Requires Mining kit
+
+Kabuto (Fossil) — Requires Mining kit
+
+Aerodactyl (Fossil) — Requires Mining kit
+
+Lileep (Fossil) — Requires Mining kit
+
+Anorinth (Fossil) — Requires Mining kit
+
+Cranidos (Fossil) — Requires Mining kit
+
+Shieldon (Fossil) — Requires Mining kit
+
+Archen (Fossil) — Requires Mining kit
+
+Tirtouga (Fossil) — Requires Mining kit
+
+Tyrunt (Fossil) — Requires Mining kit
+
+Amaura (Fossil) — Requires Mining kit
+
+
+[/SPOILER]
+
+
+[header]Ruins[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+         Gastly
+         Haunter
+         Gengar
+         Unown
+         Baltoy
+         Claydol
+         Bronzor
+         Bronzong
+         Spiritomb
+        Sigilyph
+        Yamask
+        Yamask (Galarian)
+        Cofagrigus
+        Runerigus
+        Elgyem
+        Beheeyem
+        Litwick
+        Lampent
+        Golett
+        Golurk
+        Honedge
+        Doublade
+        Aegislash
+
+[header]Fossils[/header]
+
+
+Omanyte (Fossil) — Requires Mining kit
+
+Kabuto (Fossil) — Requires Mining kit
+
+Aerodactyl (Fossil) — Requires Mining kit
+
+Lileep (Fossil) — Requires Mining kit
+
+Anorinth (Fossil) — Requires Mining kit
+
+Cranidos (Fossil) — Requires Mining kit
+
+Shieldon (Fossil) — Requires Mining kit
+
+Archen (Fossil) — Requires Mining kit
+
+Tirtouga (Fossil) — Requires Mining kit
+
+Tyrunt (Fossil) — Requires Mining kit
+
+Amaura (Fossil) — Requires Mining kit
+
+Fossilized Drake — Requires Mining kit
+
+Fossilized Dino — Requires Mining kit
+
+Fossilized Fish — Requires Mining kit
+
+Fossilized Bird — Requires Mining kit
+
+
+
+[/SPOILER]
+
+
+[header]Urban City[/header]
+
+[SPOILER=" Poke-Inhabitants"]
+
+         Rattata
+         Rattata (Alolan) — At Night
+         Raticate
+         Raticate (Alolan) — At Night
+         Meowth — At Night
+         Meowth (Alolan)
+         Persian
+         Persian (Alolan)
+         Abra
+        Kadabra
+        Magnemite
+        Magneton
+        Grimer
+        Grimer (Alolan)
+        Muk
+        Muk (Alolan)
+        Gastly — At Night
+        Haunter — At Night
+        Gengar — At Night
+        Drowzee
+        Voltorb
+        Electrode
+        Hitmonlee
+        Hitmonchan
+        Hitmontop
+        Koffing
+        Weezing
+        Weezing (Galarian)
+        Happiny
+        Chansey
+        Blissey
+        Mime Jr.
+        Mr. Mime
+        Mr. Mime (Galarian)
+        Smoochum
+        Jynx
+        Eevee
+        Vaporeon
+        Jolteon
+        Flareon
+        Espeon — At Day
+        Umbreon — At Night
+        Glaceon
+        Sylveon
+        Porygon
+        Porygon2
+        Porygon-Z
+        Pichu
+        Murkrow
+        Honchkrow
+        Snubbull
+        Granbull
+        Smeargle
+        Tyrogue
+        Ralts
+        Kirlia
+        Gardevoir
+        Shuppet
+        Banette
+        Burmy (Trash Cloak)
+        Wormadam (Trash Cloak)
+        Glameow
+        Rotom
+        Gallade
+        Purrloin
+        Munna
+        Musharna
+        Pidove
+        Tranquill
+        Unfezant
+        Gurdurr
+        Conkeldurr
+        Trubbish
+        Garbador
+        Gothita
+        Gothorita
+        Gothitelle
+        Swirlix
+        Slurpuff
+    Klefki
+        Sinistea
+        Polteageist
+        Impidimp
+        Morgrem
+        Grimmsnarl
+        Milcery
+        Alcremie
+        Indeedee
+
+[/SPOILER]
+
+
+[header]Sub-Urban Town[/header]
+
+[SPOILER=" Poke-Inhabitants"]
+
+         Rattata
+         Rattata (Alolan) — At Night
+         Raticate
+         Raticate (Alolan) — At Night
+         Pikachu
+         Raichu
+         Raichu (Alolan)
+         Meowth — At Night
+         Meowth (Alolan)
+        Persian
+        Persian (Alolan)
+        Abra
+        Kababra
+        Alakazam
+        Magnemite
+        Grimer
+        Grimer (Alolan)
+        Gastly — At Night
+        Haunter — At Night
+        Drowzee
+        Voltorb
+        Electrode
+        Hitmonlee
+        Hitmonchan
+        Hitmontop
+        Koffing
+        Weezing
+        Happiny
+        Chansey
+        Blissey
+        Mime Jr.
+        Mr. Mime
+        Mr. Mime (Galarian)
+        Mr. Rime — Only in North Geminos
+        Smoochum
+        Jynx
+        Magby
+        Ditto
+        Eevee
+        Vaporeon
+        Jolteon
+        Flareon
+        Espeon — At Day
+        Umbreon — At Night
+        Glaceon
+        Sylveon
+        Porygon
+        Porygon2
+        Porygon-Z
+        Pichu
+        Murkrow
+        Honchkrow
+        Wynaut
+        Snubbull
+        Granbull
+        Smeargle
+        Tyrogue
+        Ralts
+        Kirlia
+        Swablu
+        Shuppet
+        Banette
+        Burmy (Trash Cloak)
+        Wormadam (Trash Cloak)
+        Glameow
+        Rotom
+        Purrloin
+        Munna
+        Musharna
+        Pidove
+        Tranquill
+        Timbur
+        Gurdurr
+        Conkeldurr
+        Trubbish
+        Gothita
+        Gothorita
+        Furfrou
+        Espurr
+        Meowstic
+        Swirlix
+        Dedenne
+        Sinistea
+        Polteageist
+        Impidimp
+        Morgrem
+        Grimmsnarl
+        Milcery
+        Alcremie
+        Indeedee
+
+[/SPOILER]
+
+
+[header]Rural Village[/header]
+
+[SPOILER=" Poke-Inhabitants"]
+
+         Rattata
+         Rattata (Alolan) — At Night
+         Pikachu
+         Raichu
+         Raichu (Alolan)
+         Meowth — At Night
+         Meowth (Alolan)
+         Gastly — At Night
+         Drowzee
+        Hypno
+        Happiny
+        Chansey
+        Mr. Mime
+        Smoochum
+        Elekid
+        Magby
+        Ditto
+        Eevee
+        Tyrogue
+        Ralts
+        Swablu
+        Snorunt
+        Pachirisu
+        Glameow
+        Riolu
+        Purrloin
+        Munna
+        Pidove
+        Cottonee
+        Whimsicott
+        Litwick
+        Flabebe
+        Floette
+        Furfrou
+        Dedenne
+        Cutiefly
+        Hatenna
+        Hattrem
+        Hatterene
+        Indeedee
+
+[/SPOILER]
+
+
+[header]Tundra[/header]
+
+[SPOILER="Poke-Inhabitants"]
+
+
+         Sandshrew (Alolan)
+         Vuplix (Alolan)
+         Sneasel
+         Swinub
+         Piloswine
+         Mamoswine
+         Castform [Ice]
+         Snorunt
+         Glalie
+        Snover
+        Abomasnow
+        Weavile
+        Darumaka (Galarian)
+        Darmanitan (Galarian)
+        Vanillite
+        Vanillish
+        Vanilluxe
+        Cubchoo
+        Beartic
+        Scatterbug
+        Spewpa
+        Vivillon
+        Furfrou
+        Bergmite
+        Avalugg
+
+
+[header]Fossils[/header]
+
+
+Omanyte (Fossil) — Requires Mining kit
+
+Kabuto (Fossil) — Requires Mining kit
+
+Aerodactyl (Fossil) — Requires Mining kit
+
+Lileep (Fossil) — Requires Mining kit
+
+Anorinth (Fossil) — Requires Mining kit
+
+Cranidos (Fossil) — Requires Mining kit
+
+Shieldon (Fossil) — Requires Mining kit
+
+Archen (Fossil) — Requires Mining kit
+
+Tirtouga (Fossil) — Requires Mining kit
+
+Tyrunt (Fossil) — Requires Mining kit
+
+Amaura (Fossil) — Requires Mining kit
+
+Fossilized Drake — Requires Mining kit
+
+Fossilized Dino — Requires Mining kit
+
+Fossilized Fish — Requires Mining kit
+
+Fossilized Bird — Requires Mining kit
+
+
+
+[/SPOILER][/header][/header][/Spoiler]

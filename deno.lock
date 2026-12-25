@@ -11,6 +11,7 @@
     "npm:unplugin-auto-import@^21.1.0": "21.1.0_vite@8.3.8",
     "npm:unplugin-vue-components@^32.1.0": "32.1.0_vue@3.5.45",
     "npm:vite@^8.3.6": "8.3.8_@types+node@24.19.2",
+    "npm:vue-tsc@*": "3.3.14_typescript@6.0.3",
     "npm:vue-tsc@^3.3.14": "3.3.14_typescript@6.0.3",
     "npm:vue@^3.5.44": "3.5.45_typescript@6.0.3"
   },

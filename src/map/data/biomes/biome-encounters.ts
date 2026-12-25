@@ -5,14 +5,12 @@ import type { Encounter, EncounterMethod, Rarity } from "@map/types/encounters.t
 // Heading text, lower-cased with punctuation turned into hyphens.
 const HEADINGS: Record<string, BiomeId> = {
   "forest-biomes": "forests",
-  "deathly-hallows-decaying-forest": "decaying-forest",
   "jungles": "jungles",
   "sub-alpine-forest": "sub-alpine-forest",
   "grasslands": "grasslands",
   "steppes": "steppes",
   "savannas": "savannas",
   "hills": "hills",
-  "thunder-lands": "thunder-lands",
   "mountains": "mountains",
   "arctic-mountains": "arctic-mountains",
   "valleys": "valleys",

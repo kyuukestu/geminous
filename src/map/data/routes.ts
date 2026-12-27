@@ -127,12 +127,29 @@ const SPECS: RouteSpec[] = [
     description: "The old trade road along the Silverrun.",
     legs: [
       {
-        name: "Silverrun Shore",
-        biomes: ["sea-shore", "rivers"],
+        name: "Route 1: Forest",
+        biomes: ["forests", "ponds"],
         levelRange: [2, 4],
-        via: [[800, 810]],
+        via: [[360, 361]],
       },
-      { name: "Meadow Reach", biomes: ["grasslands"], levelRange: [3, 5] },
+      {
+        name: "Route 1: Grassland + River Crossing",
+        biomes: ["grasslands", "rivers"],
+        levelRange: [3, 5],
+        via: [[580, 260]],
+      },
+      {
+        name: "Route 1: Grassland",
+        biomes: ["grasslands", "rivers"],
+        levelRange: [3, 5],
+        via: [[592, -51]],
+      },
+      {
+        name: "Route 1: Forest + Lake",
+        biomes: ["grasslands", "lakes"],
+        levelRange: [3, 5],
+        via: [[585, -121]],
+      },
     ],
   },
   {
@@ -143,38 +160,24 @@ const SPECS: RouteSpec[] = [
     to: "petrichor",
     width: 7,
     legs: [
-      { name: "Open Meadows", biomes: ["grasslands"], levelRange: [4, 6], via: [[600, 1010]] },
+      {
+        name: "Open Meadows",
+        biomes: ["grasslands", "sub-alpine-forest", "rivers", "glacial-water"],
+        levelRange: [4, 6],
+        via: [[891, -212]],
+      },
       {
         name: "Brookside Woods",
-        biomes: ["forests", "grasslands"],
+        biomes: ["sub-alpine-forest"],
         levelRange: [5, 8],
-        via: [[450, 1080]],
+        via: [[1070, -201]],
       },
-    ],
-  },
-  {
-    id: "route-3",
-    number: 3,
-    name: "Amberflow Track",
-    from: "petrichor",
-    to: "seafare",
-    width: 7,
-    legs: [
       {
-        name: "Amberflow Banks",
-        biomes: ["savannas", "rivers"],
-        levelRange: [8, 10],
-        via: [[1340, 680]],
+        name: "Brookside Woods",
+        biomes: ["wetland", "swamps", "lakes"],
+        levelRange: [5, 8],
+        via: [[1243, -173]],
       },
-      // A thunderstorm-prone stretch is just a short leg with weather.
-      {
-        name: "Stormbreak Flats",
-        biomes: ["savannas"],
-        weather: ["thunderstorm"],
-        levelRange: [10, 12],
-        via: [[1420, 750]],
-      },
-      { name: "Marshgate Fens", biomes: ["wetland", "savannas"], levelRange: [11, 13] },
     ],
   },
 ];

@@ -3,6 +3,9 @@ import { onMounted, onUnmounted, ref } from "vue";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
+import PokemonSearch from "@/map/components/PokemonSearch.vue";
+import type { SearchTarget } from "@/map/utility/pokemon-search";
+
 import type { GeographicArea } from "@map/types/geographic-feature";
 import {
     MAP_HEIGHT,
@@ -241,12 +244,41 @@ function mixHex(a: string, b: string, t: number): string {
     return "#" + m.map((v) => v.toString(16).padStart(2, "0")).join("");
 }
 
-const geographicAreas = [
-    ...drylands,
-    ...rainforests,
-    ...mountainRanges,
-    ...wetlands,
-];
+let flashLayer: L.LayerGroup | null = null;
+let flashTimer = 0;
+
+function showTarget(t: SearchTarget) {
+    if (!map) return;
+    flashLayer?.remove();
+    window.clearTimeout(flashTimer);
+
+    const polys = t.shapes.map((shape) =>
+        L.polygon(
+            shape.map((c) => toLeafletCoordinate(c, MAP_HEIGHT)),
+            {
+                pane: "highlight",
+                color: "#ff4d6d",
+                weight: 3,
+                dashArray: "6 4",
+                fillColor: "#ff4d6d",
+                fillOpacity: 0.18,
+                interactive: false,
+            },
+        ),
+    );
+    flashLayer = L.layerGroup(polys).addTo(map);
+    map.flyToBounds(L.featureGroup(polys).getBounds(), {
+        padding: [80, 80],
+        maxZoom: 1.2,
+        duration: 1,
+    });
+    flashTimer = window.setTimeout(() => flashLayer?.remove(), 6000);
+}
+
+function openTarget(t: SearchTarget) {
+    selectedRoute.value = t.route;
+    selectedLeg.value = t.legIndex;
+}
 
 const geographicFlats = [...deserts, ...plains];
 
@@ -345,6 +377,8 @@ onMounted(() => {
     TERRAIN_PANES.forEach((name, i) => {
         instance.createPane(name).style.zIndex = String(401 + i);
     });
+
+    instance.createPane("highlight").style.zIndex = "430"; // above routes (420), below markers (600)
 
     // ---------- Layer manager ----------
     const layers = createLayerManager(instance);
@@ -595,6 +629,7 @@ onUnmounted(() => {
             :initial-leg="selectedLeg"
             @close="selectedRoute = null"
         />
+        <PokemonSearch @show="showTarget" @open="openTarget" />
     </div>
 </template>
 

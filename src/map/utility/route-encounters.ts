@@ -2,7 +2,7 @@ import type { Leg } from "@map/types/routes.ts";
 import type { Encounter, Rarity } from "@map/types/encounters.ts";
 import { BIOME_ENCOUNTERS, WEATHER_ENCOUNTERS } from "@map/data/biomes/biome-encounters.ts";
 import { speciesKey, traitsOf } from "@map/data/pokedex/species-traits.ts";
-import { isAssigned } from "@map/utility/route-distributiuon.ts";
+import { getDistribution, isAssigned } from "@map/utility/route-distributiuon.ts";
 
 const ORDER: Rarity[] = ["common", "uncommon", "rare"];
 
@@ -61,6 +61,9 @@ export function legEncounters(leg: Leg, ctx: EncounterContext = {}): ResolvedEnc
       if (isAssigned(z.id, e.pokemon)) add({ ...e, weather: w }, w);
     })
   );
+  // Evolutions that came along with a line placed in this zone
+  getDistribution().fillOf.get(z.id)?.forEach((e) => add(e, "evolution line"));
+
   (z.extraEncounters ?? []).forEach((e) => add(e, "area", true));
   (leg.extraEncounters ?? []).forEach((e) => add(e, "route", true));
 

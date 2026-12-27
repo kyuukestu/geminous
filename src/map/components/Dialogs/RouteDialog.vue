@@ -15,6 +15,28 @@ import {
     BIOME_COLORS,
     DEFAULT_ROUTE_COLOR,
 } from "@map/data/biomes/biome-colors";
+import PokemonSprite from "@/map/components/PokemonSprite.vue";
+import { traitsOf } from "@/map/data/pokedex/species-traits";
+import type { Encounter } from "@/map/types/encounters";
+
+// Dex order keeps each evolution line side by side. The roll ranges still follow the rarity order.
+const tiles = computed(() =>
+    [...table.value].sort(
+        (a, b) =>
+            traitsOf(a.encounter.pokemon).order -
+            traitsOf(b.encounter.pokemon).order,
+    ),
+);
+const rolled = computed(() => history[0]?.row?.encounter.pokemon ?? null);
+const badges = (e: Encounter) =>
+    [
+        e.condition === "night" && "🌙",
+        e.condition === "day" && "☀️",
+        e.weather && "⚡",
+        e.requires && "⛏",
+    ]
+        .filter(Boolean)
+        .join("");
 
 const props = defineProps<{ route: Route | null; initialLeg?: number }>();
 const emit = defineEmits<{ close: [] }>();
@@ -227,44 +249,56 @@ const onDialogClick = (e: MouseEvent) =>
                 Arriving triggers an encounter on d100 ≤
                 {{ route.encounterChance }}.
             </p>
-            <ol v-if="history.length" class="rd-history">
-                <li
-                    v-for="(h, i) in history"
-                    :key="i"
-                    :class="{ latest: i === 0 }"
-                >
+            <div v-if="history[0]" class="rd-result">
+                <PokemonSprite
+                    v-if="history[0].row"
+                    :name="history[0].row.encounter.pokemon"
+                    :size="96"
+                />
+                <p>{{ history[0].text }}</p>
+            </div>
+            <ol v-if="history.length > 1" class="rd-history">
+                <li v-for="(h, i) in history.slice(1)" :key="i">
                     {{ h.text }}
                 </li>
             </ol>
 
-            <h3>Table</h3>
-            <p v-if="!table.length" class="rd-muted">
+            <h3>
+                Encounters <span class="rd-count">{{ tiles.length }}</span>
+            </h3>
+            <p v-if="!tiles.length" class="rd-muted">
                 No encounters listed for this section yet.
             </p>
-            <div v-else class="rd-table-wrap">
-                <table class="rd-table">
-                    <tr v-for="r in table" :key="r.encounter.pokemon + r.from">
-                        <td class="rd-range">{{ range(r.from, r.to) }}</td>
-                        <td>
-                            <strong>{{ r.encounter.pokemon }}</strong>
-                            <span class="rd-meta">
-                                {{ r.encounter.rarity
-                                }}<template
-                                    v-if="encounterTags(r.encounter).length"
-                                >
-                                    ·
-                                    {{
-                                        encounterTags(r.encounter).join(" · ")
-                                    }}</template
-                                >
-                                · from
-                                {{
-                                    r.encounter.fromBiomes.map(label).join(", ")
-                                }}
-                            </span>
-                        </td>
-                    </tr>
-                </table>
+            <div v-else class="rd-tiles-wrap">
+                <ul class="rd-tiles">
+                    <li
+                        v-for="r in tiles"
+                        :key="r.encounter.pokemon + r.from"
+                        class="rd-tile"
+                        :class="[
+                            `is-${r.encounter.rarity}`,
+                            { 'is-rolled': r.encounter.pokemon === rolled },
+                        ]"
+                        :title="
+                            [
+                                r.encounter.pokemon,
+                                r.encounter.rarity,
+                                ...encounterTags(r.encounter),
+                                'from ' +
+                                    r.encounter.fromBiomes
+                                        .map(label)
+                                        .join(', '),
+                            ].join(' · ')
+                        "
+                    >
+                        <PokemonSprite :name="r.encounter.pokemon" :size="56" />
+                        <span class="rd-tname">{{ r.encounter.pokemon }}</span>
+                        <span class="rd-trange">{{ range(r.from, r.to) }}</span>
+                        <span v-if="badges(r.encounter)" class="rd-badges">{{
+                            badges(r.encounter)
+                        }}</span>
+                    </li>
+                </ul>
             </div>
         </article>
     </dialog>
@@ -426,48 +460,79 @@ ul {
     opacity: 0.4;
     cursor: default;
 }
-.rd-history {
-    margin: 10px 0 0;
-    padding: 0 0 0 20px;
-    font-size: 13px;
-    color: #4a3a28;
-}
-.rd-history li {
-    padding: 2px 0;
-}
-.rd-history .latest {
-    font-size: 15px;
-    font-weight: 700;
-    color: #2c2118;
-}
-.rd-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-.rd-table td {
-    padding: 4px 0;
-    border-top: 1px solid rgba(111, 90, 58, 0.2);
-    vertical-align: top;
-}
-.rd-table-wrap {
-    max-height: 300px;
-    overflow-y: auto;
-}
-.rd-range {
-    width: 64px;
-    font-family: ui-monospace, monospace;
-    font-size: 13px;
-    color: #7a3b12;
-}
-.rd-meta {
-    display: block;
-    font-size: 13px;
-    color: #4a3a28;
-    text-transform: capitalize;
-}
 .rd-muted {
     margin: 4px 0 0;
     color: #7a6244;
     font-style: italic;
+}
+.rd-count {
+    margin-left: 6px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: rgba(111, 90, 58, 0.18);
+    font-size: 11px;
+    letter-spacing: 0;
+}
+.rd-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #ede0bd;
+}
+.rd-result p {
+    margin: 0;
+    font-weight: 700;
+}
+.rd-tiles-wrap {
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 2px;
+}
+.rd-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 6px;
+}
+.rd-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 2px 5px;
+    border: 2px solid #cdbd98;
+    border-radius: 8px;
+    background: #fbf5e4;
+    text-align: center;
+}
+.rd-tile.is-uncommon {
+    border-color: #7fae6b;
+}
+.rd-tile.is-rare {
+    border-color: #d6a63a;
+    background: #fff6d6;
+}
+.rd-tile.is-rolled {
+    outline: 3px solid #7a3b12;
+    outline-offset: 1px;
+}
+.rd-tname {
+    font-size: 12px;
+    line-height: 1.15;
+}
+.rd-trange {
+    margin-top: 2px;
+    font:
+        11px ui-monospace,
+        monospace;
+    color: #7a3b12;
+}
+.rd-badges {
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    font-size: 11px;
 }
 </style>

@@ -3,26 +3,26 @@ import { onMounted, onUnmounted, ref } from "vue";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-import type { GeographicArea } from "../types/geographic-feature";
+import type { GeographicArea } from "@map/types/geographic-feature";
 import {
     MAP_HEIGHT,
     PAN_EDGES,
     INITIAL_FOCUS_EDGES,
-} from "../utility/map-extent";
+} from "@map/utility/map-extent";
 import {
     toLeafletCoordinate,
     fromLeafletCoordinate,
-} from "../utility/coordinate-converter";
-import { landmasses } from "../data/landmasses";
-import { mountainRanges } from "../data/geography/mountains"; // adjust to your path
-import { rainforests } from "../data/geography/rain-forests";
-import { drylands } from "../data/geography/drylands";
-import { deserts } from "../data/geography/deserts";
-import { plains, blends } from "../data/geography/plains";
-import { lakes, rivers, wetlands } from "../data/geography/hydrology";
-import { GeminosCRS } from "../utility/geminous-crt";
-import { addMeasureTool } from "../utility/measure-tools/measure-tools";
-import { snowcaps, icecaps } from "../data/geography/snowcaps";
+} from "@map/utility/coordinate-converter";
+import { landmasses } from "@map/data/landmasses";
+import { mountainRanges } from "@map/data/geography/mountains";
+import { rainforests } from "@map/data/geography/rain-forests";
+import { drylands } from "@map/data/geography/drylands";
+import { deserts } from "@map/data/geography/deserts";
+import { plains, blends } from "@map/data/geography/plains";
+import { lakes, rivers, wetlands } from "@map/data/geography/hydrology";
+import { GeminosCRS } from "@map/utility/geminous-crt";
+import { addMeasureTool } from "@map/utility/measure-tools/measure-tools";
+import { snowcaps, icecaps } from "@map/data/geography/snowcaps";
 import {
     islandForests,
     islandArctic,
@@ -30,19 +30,19 @@ import {
     islandMountains,
     islandLakes,
     cityAreas,
-} from "../data/geography/island-terrain";
-import { volcanoAreas } from "../data/geography/volcano";
-import { valleys } from "../data/geography/valleys";
+} from "@map/data/geography/island-terrain";
+import { volcanoAreas } from "@map/data/geography/volcano";
+import { valleys } from "@map/data/geography/valleys";
 import {
     polarIslands,
     polarRocks,
     iceFloes,
-} from "../data/geography/polar-islands";
-import { islandRivers } from "../data/geography/island-rivers";
-import { marshAreas } from "../data/geography/marsh";
+} from "@map/data/geography/polar-islands";
+import { islandRivers } from "@map/data/geography/island-rivers";
+import { marshAreas } from "@map/data/geography/marsh";
 
-import { settlements } from "../data/settlements";
-import { type Settlement } from "../types/settlement";
+import { settlements } from "@map/data/settlements";
+import { type Settlement } from "@map/types/settlement";
 import { addSettlementLayer } from "@/map/utility/settlement-layer/settlement-layer";
 import { addCoordinateTool } from "@/map/utility/coordinate-tool/coordinate-tool";
 
@@ -52,7 +52,19 @@ import type { Route } from "@map/types/routes.ts";
 import { routes } from "@/map/data/routes";
 import { addRouteLayer } from "@/map/utility/route-layer";
 
+import {
+    distributionReport,
+    speciesAtlas,
+} from "@/map/utility/route-distributiuon";
+
+import { areas, areaAsRoute } from "@map/data/areas";
+import { addAreaLayer } from "@/map/utility/area-layers";
+
+import { createLayerManager } from "@/map/utility/layer-manager";
+import type { Area } from "@map/types/zones";
+
 const selectedRoute = ref<Route | null>(null);
+const selectedLeg = ref(0);
 
 const selectedSettlement = ref<Settlement | null>(null);
 
@@ -292,126 +304,258 @@ onMounted(() => {
     });
     map = instance;
 
-    instance.on("mousemove", updateCursorCoordinates);
+    if (import.meta.env.DEV) {
+        distributionReport();
+        Object.assign(window, { speciesAtlas }); // console.table(speciesAtlas())
+    }
 
+    instance.on("mousemove", updateCursorCoordinates);
     instance.getContainer().addEventListener("mouseleave", () => {
         cursorCoordinates.value = null;
     });
 
-    // Landmasses first, so geographic features draw on top of them.
+    const toLatLngs = (coords: [number, number][]) =>
+        coords.map((c) => toLeafletCoordinate(c, MAP_HEIGHT));
+
+    // ---------- Landmasses (default overlay pane, z-index 400) ----------
     L.featureGroup(
         landmasses.map((landmass) =>
-            L.polygon(
-                landmass.coordinates.map((c) =>
-                    toLeafletCoordinate(c, MAP_HEIGHT),
-                ),
-                {
-                    color: "#334b42",
-                    weight: 2,
-                    fillColor: "#b8c99a",
-                    fillOpacity: 1,
-                },
-            ).bindTooltip(landmass.name, { sticky: true }),
+            L.polygon(toLatLngs(landmass.coordinates), {
+                color: "#334b42",
+                weight: 2,
+                fillColor: "#b8c99a",
+                fillOpacity: 1,
+            }).bindTooltip(landmass.name, { sticky: true }),
         ),
     ).addTo(instance);
 
-    const addAreas = (areas: GeographicArea[]) =>
+    // ---------- Terrain panes, bottom to top ----------
+    // Above the landmasses (400), below the area pane (410) and route pane (420).
+    const TERRAIN_PANES = [
+        "flats",
+        "blends",
+        "ground",
+        "bands",
+        "relief",
+        "snow",
+        "features",
+        "water",
+    ] as const;
+    type TerrainPane = (typeof TERRAIN_PANES)[number];
+    TERRAIN_PANES.forEach((name, i) => {
+        instance.createPane(name).style.zIndex = String(401 + i);
+    });
+
+    // ---------- Layer manager ----------
+    const layers = createLayerManager(instance);
+
+    // Which layer each terrain polygon belongs to, so area outlines can follow it.
+    const terrainLayer = new Map<string, string>(); // terrain id -> layer id
+    const track = (layerId: string, list: GeographicArea[]) => {
+        list.forEach((a) => terrainLayer.set(a.id, layerId));
+        return list;
+    };
+
+    // Builds a group without adding it. The layer manager decides whether it is on the map.
+    const areaGroup = (
+        areas: GeographicArea[],
+        pane: TerrainPane,
+        interactive = true,
+    ) =>
         L.featureGroup(
-            areas.map((area) =>
-                L.polygon(
-                    area.coordinates.map((c) =>
-                        toLeafletCoordinate(c, MAP_HEIGHT),
-                    ),
-                    AREA_STYLES[area.type] ?? AREA_STYLES.mountains,
-                ).bindTooltip(area.name, { sticky: true }),
-            ),
-        ).addTo(instance);
+            areas.map((area) => {
+                const style = {
+                    ...(AREA_STYLES[area.type] ?? AREA_STYLES.mountains),
+                    pane,
+                    interactive,
+                };
+                const poly = L.polygon(toLatLngs(area.coordinates), style);
+                return interactive
+                    ? poly.bindTooltip(area.name, { sticky: true })
+                    : poly;
+            }),
+        );
 
-    // right after `const addAreas = ...`:
-    addAreas([...polarIslands]);
-    L.featureGroup(
-        [...polarRocks, ...iceFloes].map((a) =>
-            L.polygon(
-                a.coordinates.map((c) => toLeafletCoordinate(c, MAP_HEIGHT)),
-                { ...AREA_STYLES[a.type], interactive: false },
-            ),
-        ),
-    ).addTo(instance);
-
-    // (existing: geographicFlats, then the blends group)
-
-    // island ground: forests, then tundra, then the island's range
-    addAreas([...islandForests, ...islandArctic, ...islandMountains]);
-    addAreas([...marshAreas]);
-
-    // (existing: addAreas([...geographicAreas]) and the Dragon Spine snow/ice group)
-
-    // coastal snow, valleys on both ranges, then the volcano on top of them
-    addAreas([...islandSnow, ...valleys, ...volcanoAreas]);
-
-    // (existing: rivers)
-
-    addAreas([...geographicFlats]);
-
-    // Color blend zones
-    L.featureGroup(
+    // ---------- Land ----------
+    const blendGroup = L.featureGroup(
         blends.map((b) => {
             const color = mixHex(
                 AREA_STYLES[b.from].fillColor as string,
                 AREA_STYLES[b.to].fillColor as string,
                 b.t,
             );
-            return L.polygon(
-                b.coordinates.map((c) => toLeafletCoordinate(c, MAP_HEIGHT)),
-                {
-                    color,
-                    weight: 1,
-                    fillColor: color,
-                    fillOpacity: 1,
-                    interactive: false,
-                },
-            );
+            return L.polygon(toLatLngs(b.coordinates), {
+                pane: "blends",
+                color,
+                weight: 1,
+                fillColor: color,
+                fillOpacity: 1,
+                interactive: false,
+            });
         }),
-    ).addTo(instance);
+    );
+    layers.add(
+        { id: "land.flats", label: "Deserts and plains", group: "Land" },
+        L.layerGroup([
+            areaGroup(track("land.flats", geographicFlats), "flats"),
+            blendGroup,
+        ]),
+    );
+    layers.add(
+        { id: "land.bands", label: "Drylands and rainforest", group: "Land" },
+        areaGroup(track("land.bands", [...drylands, ...rainforests]), "bands"),
+    );
+    layers.add(
+        {
+            id: "land.island",
+            label: "Island forests, tundra and marsh",
+            group: "Land",
+        },
+        areaGroup(
+            track("land.island", [
+                ...islandForests,
+                ...islandArctic,
+                ...marshAreas,
+            ]),
+            "ground",
+        ),
+    );
+    layers.add(
+        {
+            id: "land.polar",
+            label: "Polar islands and ice floes",
+            group: "Land",
+        },
+        L.layerGroup([
+            areaGroup(track("land.polar", polarIslands), "ground"),
+            areaGroup(
+                track("land.polar", [...polarRocks, ...iceFloes]),
+                "ground",
+                false,
+            ),
+        ]),
+    );
 
-    addAreas([...geographicAreas]);
+    // ---------- Relief ----------
+    layers.add(
+        { id: "relief.mountains", label: "Mountains", group: "Relief" },
+        L.layerGroup([
+            areaGroup(track("relief.mountains", mountainRanges), "relief"),
+            areaGroup(track("relief.mountains", islandMountains), "ground"),
+        ]),
+    );
+    layers.add(
+        { id: "relief.snow", label: "Snow and ice", group: "Relief" },
+        L.layerGroup([
+            areaGroup([...snowcaps, ...icecaps], "snow", false),
+            areaGroup(islandSnow, "features"),
+        ]),
+    );
+    layers.add(
+        {
+            id: "relief.features",
+            label: "Valleys and volcano",
+            group: "Relief",
+        },
+        areaGroup(
+            track("relief.features", [...valleys, ...volcanoAreas]),
+            "features",
+        ),
+    );
 
-    // Snow and ice go after the mountains, so they draw on top of them.
-    // Snow first, then ice, so the ice shows through on the highest peaks.
-    // Not interactive, so the mountain's tooltip still shows through them.
-    L.featureGroup(
-        [...snowcaps, ...icecaps].map((area) =>
-            L.polygon(
-                area.coordinates.map((c) => toLeafletCoordinate(c, MAP_HEIGHT)),
-                { ...AREA_STYLES[area.type], interactive: false },
+    // ---------- Water ----------
+    layers.add(
+        { id: "water.rivers", label: "Rivers", group: "Water" },
+        L.featureGroup(
+            allRivers.map((river) =>
+                L.polyline(toLatLngs(river.coordinates), {
+                    ...RIVER_STYLE,
+                    pane: "water",
+                    weight: river.weight ?? RIVER_STYLE.weight,
+                }).bindTooltip(river.name, { sticky: true }),
             ),
         ),
-    ).addTo(instance);
+    );
+    layers.add(
+        { id: "water.lakes", label: "Lakes", group: "Water" },
+        areaGroup(track("water.lakes", [...lakes, ...islandLakes]), "water"),
+    );
+    layers.add(
+        { id: "water.wetlands", label: "Wetlands", group: "Water" },
+        areaGroup(track("water.wetlands", wetlands), "relief"),
+    );
+    layers.add(
+        { id: "water.city", label: "Lake city (Cantara)", group: "Water" },
+        areaGroup(track("water.city", cityAreas), "water"),
+    );
 
-    // Rivers above the rainforest, so their sources show, but below the lakes, so they vanish inside them.
-    L.featureGroup(
-        allRivers.map((river) =>
-            L.polyline(
-                river.coordinates.map((c) =>
-                    toLeafletCoordinate(c, MAP_HEIGHT),
-                ),
-                { ...RIVER_STYLE, weight: river.weight ?? RIVER_STYLE.weight },
-            ).bindTooltip(river.name, { sticky: true }),
-        ),
-    ).addTo(instance);
-
-    // replace `addAreas(lakes)` with:
-    addAreas([...lakes, ...islandLakes, ...cityAreas]);
-
-    addRouteLayer(instance, routes, (r) => {
-        selectedRoute.value = r;
-    });
-
-    addSettlementLayer(instance, settlements, (s) => {
-        console.log("settlement selected", s.name);
+    // ---------- Settlements, one layer per type ----------
+    const bySize = (t: Settlement["type"]) =>
+        settlements.filter((s) => s.type === t);
+    const openSettlement = (s: Settlement) => {
         selectedSettlement.value = s;
-    });
+    };
+    layers.add(
+        { id: "ui.cities", label: "Cities", group: "Settlements" },
+        addSettlementLayer(instance, bySize("city"), openSettlement),
+    );
+    layers.add(
+        { id: "ui.towns", label: "Towns", group: "Settlements" },
+        addSettlementLayer(instance, bySize("town"), openSettlement),
+    );
+    layers.add(
+        { id: "ui.villages", label: "Villages", group: "Settlements" },
+        addSettlementLayer(instance, bySize("village"), openSettlement),
+    );
 
+    // ---------- Routes ----------
+    layers.add(
+        { id: "ui.routes", label: "Routes", group: "Routes" },
+        addRouteLayer(instance, routes, (r, i) => {
+            selectedRoute.value = r;
+            selectedLeg.value = i;
+        }),
+    );
+
+    // ---------- Areas (created after the terrain layers, so visibility can be tested) ----------
+    // A land area is active when any terrain it covers is visible.
+    // Areas with only hand-drawn shapes, or untracked terrain, are always active.
+    const landActive = (a: Area) =>
+        !a.terrain.length ||
+        a.terrain.some((id) => {
+            const layerId = terrainLayer.get(id);
+            return !layerId || layers.isVisible(layerId);
+        });
+
+    const openArea = (a: Area) => {
+        selectedRoute.value = areaAsRoute(a);
+        selectedLeg.value = 0;
+    };
+    const landAreas = addAreaLayer(
+        instance,
+        areas.filter((a) => !a.sea),
+        openArea,
+        landActive,
+    );
+    const seaAreas = addAreaLayer(
+        instance,
+        areas.filter((a) => a.sea),
+        openArea,
+    );
+    layers.add(
+        { id: "ui.areas", label: "Land areas", group: "Areas" },
+        landAreas.layer,
+    );
+    layers.add(
+        { id: "ui.sea", label: "Sea areas", group: "Areas" },
+        seaAreas.layer,
+    );
+
+    layers.mount();
+    layers.onChange(landAreas.refresh);
+    landAreas.refresh(); // saved state is already applied, so sync once
+
+    // ---------- Controls ----------
     L.control
         .scale({
             metric: true,
@@ -420,7 +564,6 @@ onMounted(() => {
             position: "bottomleft",
         })
         .addTo(instance);
-
     addMeasureTool(instance);
     addCoordinateTool(instance);
 
@@ -447,7 +590,11 @@ onUnmounted(() => {
             :settlement="selectedSettlement"
             @close="selectedSettlement = null"
         />
-        <RouteDialog :route="selectedRoute" @close="selectedRoute = null" />
+        <RouteDialog
+            :route="selectedRoute"
+            :initial-leg="selectedLeg"
+            @close="selectedRoute = null"
+        />
     </div>
 </template>
 

@@ -1,72 +1,96 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
-import type { Route } from "@map/types/routes.ts";
-import { routeEncounters } from "@map/utility/route-encounters.ts";
-import { reactive } from "vue";
+import { computed, reactive, ref, watch } from "vue";
+import type { Leg, Route } from "@map/types/routes";
 import {
-    availableMethods,
     buildTable,
     rollEncounter,
     type RollResult,
 } from "@map/utility/encounter-roll";
-import type { EncounterMethod } from "@map/types/encounters";
+import {
+    encounterTags,
+    type EncounterContext,
+} from "@map/utility/route-encounters";
+import { routesThrough } from "@map/data/routes";
+import {
+    BIOME_COLORS,
+    DEFAULT_ROUTE_COLOR,
+} from "@map/data/biomes/biome-colors";
 
-const method = ref<EncounterMethod>("grass");
-const methods = computed(() =>
-    props.route ? availableMethods(props.route) : [],
-);
-const table = computed(() =>
-    props.route ? buildTable(props.route, method.value) : [],
-);
-const history = reactive<RollResult[]>([]);
-const copied = ref(false);
-
-const props = defineProps<{ route: Route | null }>();
+const props = defineProps<{ route: Route | null; initialLeg?: number }>();
 const emit = defineEmits<{ close: [] }>();
 const dialogEl = ref<HTMLDialogElement | null>(null);
 
 const label = (s: string) => s.replace(/[-_]+/g, " ");
-const encounters = computed(() =>
-    props.route ? routeEncounters(props.route) : [],
+const colorOf = (l: Leg) =>
+    BIOME_COLORS[l.zone.biomes[0]] ?? DEFAULT_ROUTE_COLOR;
+
+const legIndex = ref(0);
+const time = ref<"" | "day" | "night">("");
+const storm = ref(false);
+const history = reactive<RollResult[]>([]);
+const copied = ref(false);
+
+const leg = computed(() => props.route?.legs[legIndex.value] ?? null);
+const ctx = computed<EncounterContext>(() => ({
+    time: time.value || undefined,
+    storm: storm.value,
+}));
+const table = computed(() =>
+    leg.value ? buildTable(leg.value, ctx.value) : [],
 );
-const grouped = computed(() =>
-    (["common", "uncommon", "rare"] as const)
-        .map((rarity) => ({
-            rarity,
-            items: encounters.value.filter((e) => e.rarity === rarity),
-        }))
-        .filter((g) => g.items.length),
+const alsoCrossedBy = computed(() =>
+    leg.value?.areaId && props.route
+        ? routesThrough(leg.value.areaId).filter(
+              (r) => r.id !== props.route!.id,
+          )
+        : [],
 );
 
-// Reset when a different route opens.
+function resetRolls() {
+    history.length = 0;
+    copied.value = false;
+}
 watch(
     () => props.route,
     (r) => {
-        history.length = 0;
-        method.value = (r && availableMethods(r)[0]) || "grass";
+        legIndex.value = Math.min(
+            props.initialLeg ?? 0,
+            Math.max(0, (r?.legs.length ?? 1) - 1),
+        );
+        storm.value = false;
+        resetRolls();
     },
 );
+watch(legIndex, () => {
+    storm.value = false;
+    resetRolls();
+});
 
 function roll() {
-    if (!props.route) return;
-    history.unshift(rollEncounter(props.route, method.value));
+    if (!props.route || !leg.value) return;
+    history.unshift(rollEncounter(props.route, leg.value, ctx.value));
     if (history.length > 8) history.pop();
     copied.value = false;
 }
-
 async function copyLatest() {
     if (!history[0]) return;
     try {
         await navigator.clipboard.writeText(history[0].text);
         copied.value = true;
     } catch {
-        /* clipboard unavailable (needs HTTPS or localhost) */
+        /* needs HTTPS or localhost */
     }
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
+const size = computed(() => table.value[table.value.length - 1]?.to ?? 100);
+const fmt = (n: number) => {
+    const digits = String(size.value).length - 1;
+    return n === size.value
+        ? "0".repeat(digits)
+        : String(n).padStart(digits, "0");
+};
 const range = (a: number, b: number) =>
-    a === b ? pad(a) : `${pad(a)}–${b === 100 ? "00" : pad(b)}`;
+    a === b ? fmt(a) : `${fmt(a)}–${fmt(b)}`;
 
 watch(
     () => props.route,
@@ -91,14 +115,15 @@ const onDialogClick = (e: MouseEvent) =>
         @close="onNativeClose"
         @click="onDialogClick"
     >
-        <article v-if="route" class="rd-body">
+        <article v-if="route && leg" class="rd-body">
             <header class="rd-header">
                 <div>
-                    <p class="rd-kicker">
-                        Route<template v-if="route.number">
+                    <template v-if="route.kind === 'area'">Area</template>
+                    <template v-else
+                        >Route<template v-if="route.number">
                             {{ route.number }}</template
-                        >
-                    </p>
+                        ></template
+                    >
                     <h2 id="route-title">{{ route.name }}</h2>
                 </div>
                 <button
@@ -110,31 +135,82 @@ const onDialogClick = (e: MouseEvent) =>
                     ×
                 </button>
             </header>
-
             <p v-if="route.description" class="rd-desc">
                 {{ route.description }}
             </p>
-            <p v-if="route.levelRange" class="rd-level">
-                Levels {{ route.levelRange[0] }}–{{ route.levelRange[1] }}
+
+            <div
+                v-if="route.legs.length > 1"
+                class="rd-legs"
+                role="tablist"
+                aria-label="Route sections"
+            >
+                <button
+                    v-for="(l, i) in route.legs"
+                    :key="i"
+                    type="button"
+                    role="tab"
+                    class="rd-leg"
+                    :class="{ 'is-active': i === legIndex }"
+                    :aria-selected="i === legIndex"
+                    @click="legIndex = i"
+                >
+                    <span
+                        class="rd-dot"
+                        :style="{ background: colorOf(l) }"
+                    ></span
+                    >{{ i + 1 }}. {{ l.name }}
+                </button>
+            </div>
+
+            <p v-if="leg.levelRange" class="rd-level">
+                Levels {{ leg.levelRange[0] }}–{{ leg.levelRange[1] }}
+            </p>
+            <p v-if="leg.areaId" class="rd-area">
+                <template v-if="route.kind === 'area'">
+                    <template v-if="alsoCrossedBy.length"
+                        >Crossed by
+                        {{
+                            alsoCrossedBy.map((r) => r.name).join(", ")
+                        }}</template
+                    >
+                    <template v-else>No routes cross this area yet</template>
+                </template>
+                <template v-else>
+                    Part of {{ leg.zone.name
+                    }}<template v-if="alsoCrossedBy.length">
+                        · also crossed by
+                        {{
+                            alsoCrossedBy.map((r) => r.name).join(", ")
+                        }}</template
+                    >
+                </template>
             </p>
 
             <h3>Biomes</h3>
             <ul class="rd-chips">
-                <li v-for="b in route.biomes" :key="b">{{ label(b) }}</li>
+                <li v-for="b in leg.zone.biomes" :key="b">{{ label(b) }}</li>
+                <li v-for="w in leg.zone.weather" :key="w" class="rd-weather">
+                    ⚡ {{ label(w) }}s
+                </li>
             </ul>
 
             <h3>Encounter roll</h3>
             <div class="rd-roller">
-                <label v-if="methods.length > 1">
-                    Method
-                    <select v-model="method">
-                        <option v-for="m in methods" :key="m" :value="m">
-                            {{ label(m) }}
-                        </option>
+                <label
+                    >Time
+                    <select v-model="time">
+                        <option value="">Any</option>
+                        <option value="day">Day</option>
+                        <option value="night">Night</option>
                     </select>
                 </label>
+                <label v-if="leg.zone.weather?.length" class="rd-check"
+                    ><input v-model="storm" type="checkbox" /> Storm
+                    active</label
+                >
                 <button type="button" class="rd-roll" @click="roll">
-                    Roll d100
+                    Roll d{{ size }}
                 </button>
                 <button
                     type="button"
@@ -151,7 +227,6 @@ const onDialogClick = (e: MouseEvent) =>
                 Arriving triggers an encounter on d100 ≤
                 {{ route.encounterChance }}.
             </p>
-
             <ol v-if="history.length" class="rd-history">
                 <li
                     v-for="(h, i) in history"
@@ -162,54 +237,42 @@ const onDialogClick = (e: MouseEvent) =>
                 </li>
             </ol>
 
-            <h3>Table ({{ label(method) }})</h3>
+            <h3>Table</h3>
             <p v-if="!table.length" class="rd-muted">
-                No encounters listed for these biomes yet.
+                No encounters listed for this section yet.
             </p>
-            <table v-else class="rd-table">
-                <tr v-for="r in table" :key="r.encounter.pokemon + r.from">
-                    <td class="rd-range">{{ range(r.from, r.to) }}</td>
-                    <td>
-                        <strong>{{ r.encounter.pokemon }}</strong>
-                        <span class="rd-meta"
-                            >{{ r.encounter.rarity
-                            }}<template v-if="r.encounter.note">
-                                · {{ r.encounter.note }}</template
-                            >
-                            · from
-                            {{
-                                r.encounter.fromBiomes.map(label).join(", ")
-                            }}</span
-                        >
-                    </td>
-                </tr>
-            </table>
-            <p v-if="!grouped.length" class="rd-muted">
-                No encounters listed for these biomes yet.
-            </p>
-            <section v-for="g in grouped" :key="g.rarity" class="rd-group">
-                <h4>{{ g.rarity }}</h4>
-                <ul>
-                    <li
-                        v-for="e in g.items"
-                        :key="e.pokemon + (e.method ?? '')"
-                    >
-                        <strong>{{ e.pokemon }}</strong>
-                        <span class="rd-meta">
-                            {{ label(e.method ?? "grass")
-                            }}<template v-if="e.note"> · {{ e.note }}</template>
-                            · from {{ e.fromBiomes.map(label).join(", ") }}
-                        </span>
-                    </li>
-                </ul>
-            </section>
+            <div v-else class="rd-table-wrap">
+                <table class="rd-table">
+                    <tr v-for="r in table" :key="r.encounter.pokemon + r.from">
+                        <td class="rd-range">{{ range(r.from, r.to) }}</td>
+                        <td>
+                            <strong>{{ r.encounter.pokemon }}</strong>
+                            <span class="rd-meta">
+                                {{ r.encounter.rarity
+                                }}<template
+                                    v-if="encounterTags(r.encounter).length"
+                                >
+                                    ·
+                                    {{
+                                        encounterTags(r.encounter).join(" · ")
+                                    }}</template
+                                >
+                                · from
+                                {{
+                                    r.encounter.fromBiomes.map(label).join(", ")
+                                }}
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
         </article>
     </dialog>
 </template>
 
 <style scoped>
 .route-dialog {
-    width: min(520px, calc(100vw - 32px));
+    width: min(540px, calc(100vw - 32px));
     max-height: min(82dvh, 740px);
     padding: 0;
     border: 1px solid #6f5a3a;
@@ -259,7 +322,8 @@ h2 {
 .rd-desc {
     margin: 10px 0 0;
 }
-.rd-level {
+.rd-level,
+.rd-area {
     margin: 4px 0 0;
     color: #7a6244;
     font-style: italic;
@@ -271,17 +335,49 @@ h3 {
     text-transform: uppercase;
     color: #7a6244;
 }
-h4 {
-    margin: 10px 0 2px;
-    font-size: 12px;
-    text-transform: capitalize;
-    color: #5a472f;
-}
 ul {
     margin: 0;
     padding: 0;
     list-style: none;
 }
+
+.rd-legs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 12px;
+    border-bottom: 1px solid rgba(111, 90, 58, 0.35);
+}
+.rd-leg {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    margin-bottom: -1px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    background: transparent;
+    color: #5a472f;
+    font:
+        600 13px/1.2 Georgia,
+        serif;
+    cursor: pointer;
+}
+.rd-leg:hover {
+    background: rgba(111, 90, 58, 0.1);
+}
+.rd-leg.is-active {
+    background: #f6ecd4;
+    border-color: rgba(111, 90, 58, 0.35);
+    color: #2c2118;
+}
+.rd-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
 .rd-chips {
     display: flex;
     flex-wrap: wrap;
@@ -295,23 +391,9 @@ ul {
     font-size: 13px;
     text-transform: capitalize;
 }
-.rd-group li {
-    padding: 4px 0;
-    border-top: 1px solid rgba(111, 90, 58, 0.2);
-}
-.rd-group li:first-child {
-    border-top: none;
-}
-.rd-meta {
-    display: block;
-    font-size: 13px;
-    color: #4a3a28;
-    text-transform: capitalize;
-}
-.rd-muted {
-    margin: 0;
-    color: #7a6244;
-    font-style: italic;
+.rd-chips .rd-weather {
+    background: #f7e7a6;
+    border-color: #d6b73a;
 }
 
 .rd-roller {
@@ -319,6 +401,7 @@ ul {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+    font-size: 13px;
 }
 .rd-roller button,
 .rd-roller select {
@@ -326,6 +409,11 @@ ul {
     font: inherit;
     font-size: 13px;
     cursor: pointer;
+}
+.rd-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 .rd-roll {
     background: #7a3b12;
@@ -361,10 +449,25 @@ ul {
     border-top: 1px solid rgba(111, 90, 58, 0.2);
     vertical-align: top;
 }
+.rd-table-wrap {
+    max-height: 300px;
+    overflow-y: auto;
+}
 .rd-range {
     width: 64px;
     font-family: ui-monospace, monospace;
     font-size: 13px;
     color: #7a3b12;
+}
+.rd-meta {
+    display: block;
+    font-size: 13px;
+    color: #4a3a28;
+    text-transform: capitalize;
+}
+.rd-muted {
+    margin: 4px 0 0;
+    color: #7a6244;
+    font-style: italic;
 }
 </style>

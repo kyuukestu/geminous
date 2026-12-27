@@ -1,27 +1,43 @@
-import type { BiomeId } from "./biomes.ts";
-import type { Encounter } from "./encounters.ts";
+import type { Encounter } from "@map/types/encounters.ts";
+import type { Zone, ZoneSpec } from "@map/types/zones.ts";
 
 type Pt = [number, number];
 
-// What you write by hand.
+export interface LegSpec extends Partial<ZoneSpec> {
+  name?: string;
+  area?: string; // an area id. The leg then uses that area's biomes, weather and subset.
+  via?: Pt[]; // waypoints in map [x, y]. The LAST one is where the next leg starts.
+}
+
 export interface RouteSpec {
   id: string;
   name: string;
   number?: number;
-  from?: string; // settlement id: the path starts at its coordinates
-  to?: string; // settlement id: the path ends there
-  via?: Pt[]; // waypoints in map [x, y], from the coordinate picker
-  width: number; // corridor width in map units
-  biomes: BiomeId[];
-  levelRange?: [number, number];
+  from: string; // settlement ids
+  to: string;
+  width: number;
   description?: string;
-  extraEncounters?: Encounter[]; // one-offs that belong to this route only
-  excludeEncounters?: string[]; // pokemon ids this route does not get from its biomes
-  encounterChance?: number; // % chance that arriving triggers an encounter. Default 100.
-  region?: "north" | "south"; // which landmass the route is on, used to filter region-locked Pokémon
+  encounterChance?: number;
+  legs: LegSpec[];
 }
 
-// What the map uses.
-export interface Route extends RouteSpec {
-  coordinates: Pt[]; // the shaded polygon
+export interface Leg {
+  index: number;
+  name: string;
+  zone: Zone; // shared between routes when the leg uses an area
+  areaId?: string;
+  levelRange?: [number, number];
+  extraEncounters?: Encounter[]; // this leg only
+  excludeEncounters?: string[]; // this leg only
+  coordinates: Pt[];
+}
+
+export interface Route {
+  id: string;
+  name: string;
+  kind?: "route" | "area";
+  number?: number;
+  description?: string;
+  encounterChance?: number;
+  legs: Leg[];
 }

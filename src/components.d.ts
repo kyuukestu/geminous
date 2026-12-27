@@ -12,6 +12,8 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     HelloWorld: typeof import('./components/HelloWorld.vue')['default']
+    PokemonSearch: typeof import('./map/components/PokemonSearch.vue')['default']
+    PokemonSprite: typeof import('./map/components/PokemonSprite.vue')['default']
     RegionalMap: typeof import('./map/components/RegionalMap.vue')['default']
     RouteDialog: typeof import('./map/components/Dialogs/RouteDialog.vue')['default']
     SettlementDialog: typeof import('./map/components/Dialogs/SettlementDialog.vue')['default']
